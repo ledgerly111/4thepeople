@@ -1,124 +1,134 @@
-/* Colours are the dark "ledger paper" theme of ledgerly-react (src/styles/ledger-theme.css). */
+/* Light pastel theme: a grey-lilac page, white cards, black pills, one colour per business. */
 :root {
-  --bg: #111111;
-  --paper: #181818;
-  --raised: #262626;
-  --ink: #f5f4ef;
-  --muted: #a3a29d;
-  --line: #2a2a2a;
-  --hi: #d97757;
-  --hi-soft: #2b2320;
-  --violet: #8e84ea;
-  --ok: #8dceb0;
-  --bad: #ed9691;
-  --warn: #e0b05a;
-  --info: #7fb2e6;
-  --glow: #f6c3ac;
+  --bg: #f5f4f8;
+  --paper: #ffffff;
+  --tile: #f7f5fc;
+  --raised: #eeebf6;
+  --ink: #17151f;
+  --soft: #3b3747;
+  --muted: #625d70;
+  --line: #e4e0ee;
+  --rule: #cfc8e0;
+  --hi: #8f74e0;
+  --deep: #6b4fc4;
+  --hi-soft: #ece6fb;
+  --violet: #8f74e0;
+  --lilac: #c9baef;
+  --pink: #fdb8f3;
+  --orange: #ffbe5c;
+  --coral: #fc7f4b;
+  --yellow: #f7ca58;
+  --sky: #a5ccff;
+  --mint: #b2ebb5;
+  --cyan: #b5eef5;
+  --peach: #ffc7ae;
+  --haze: #e4ddfc;
+  --ok: #1d7a4a;
+  --bad: #b3363a;
+  --warn: #945c00;
+  --info: #2560ad;
   --display: 'Outfit', 'Inter', system-ui, sans-serif;
   --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --sbw: min(330px, 86vw);
-  color-scheme: dark;
+  color-scheme: light;
 }
-html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+/* The colour of a business or a plan. Everything inside reads --tone. */
+.is-lilac { --tone: var(--lilac); } .is-pink { --tone: var(--pink); } .is-orange { --tone: var(--orange); } .is-yellow { --tone: var(--yellow); }
+.is-sky { --tone: var(--sky); } .is-mint { --tone: var(--mint); } .is-cyan { --tone: var(--cyan); } .is-peach { --tone: var(--peach); } .is-violet { --tone: var(--violet); }
+.is-ink { --tone: var(--rule); }
+
+html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-padding-top: 92px; }
 body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 /* The page slides sideways when the sidebar opens. Clipped here, not on the body: a phone widens
    its whole viewport for anything the body lets out, and fixed parts end up below the screen. */
 #root { overflow-x: clip; }
 .page { overflow-x: clip; }
-::selection { background: var(--hi); color: #160c08; }
+::selection { background: var(--lilac); color: var(--ink); }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--deep); outline-offset: 3px; border-radius: 6px; }
 .ic { display: block; flex-shrink: 0; object-fit: contain; }
 .num { font-variant-numeric: tabular-nums; }
 .logo { display: block; width: 100%; height: auto; }
 .logo__four, .logo__tp { fill: var(--ink); }
 .logo__dot { fill: #ff751f; }
-.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 99px; background: var(--ink); color: #fff; }
 .skip:focus { top: 12px; }
 
-.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; padding-block: clamp(56px, 8vw, 104px); }
-.lede { max-width: 54ch; margin-top: 18px; color: var(--muted); font-size: 17px; text-wrap: pretty; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; padding-block: clamp(56px, 7vw, 96px); }
+.lede { max-width: 54ch; margin-top: 16px; color: var(--muted); font-size: 17px; text-wrap: pretty; }
 .lede.is-center { margin-inline: auto; text-align: center; }
 
-/* Headings: letters rise out of a mask. */
-.title { font-family: var(--display); font-weight: 500; font-size: clamp(32px, 4.3vw, 50px); line-height: 1.12; letter-spacing: -0.022em; }
-.title--lg { font-size: clamp(36px, 5.6vw, 66px); }
-.title--xl { font-size: clamp(44px, 6.3vw, 78px); line-height: 1.04; letter-spacing: -0.032em; }
+/* Headings: words rise out of a mask, once. */
+.title { font-family: var(--display); font-weight: 600; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.1; letter-spacing: -0.028em; text-wrap: balance; }
+.title--lg { font-size: clamp(36px, 5.2vw, 62px); }
+.title--xl { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -0.038em; }
 .title.is-center { text-align: center; }
 .title__line { display: block; }
-.title__word { display: inline-block; overflow: hidden; white-space: nowrap; padding: 0.06em 0.03em 0.2em; margin: -0.06em -0.03em -0.2em; }
-.title__char { display: inline-block; transform: translateY(118%) rotate(7deg); transition: transform 0.85s var(--out); transition-delay: calc(var(--delay, 0ms) + var(--n) * 17ms); }
-.title.is-in .title__char { transform: none; }
+.title__word { display: inline-block; overflow: hidden; white-space: nowrap; padding: 0.06em 0.05em 0.2em; margin: -0.06em -0.05em -0.2em; }
+.title__word > span { display: inline-block; transform: translateY(118%); transition: transform 0.85s var(--out); transition-delay: calc(var(--delay, 0ms) + var(--n) * 65ms); }
+.title.is-in .title__word > span { transform: none; }
+.title .is-lit { color: var(--deep); }
 
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease var(--delay), transform 0.9s var(--out) var(--delay); }
-.reveal--fade { transform: translateY(44px) scale(0.985); }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease var(--delay), transform 0.8s var(--out) var(--delay); }
+.reveal--fade { transform: translateY(36px); }
 .reveal.is-in { opacity: 1; transform: none; }
 
-.motes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Pictures, and the space kept for one that has not arrived yet. */
+.art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.art--wide { aspect-ratio: 3 / 2; }
+.art--space { position: relative; container-type: inline-size; }
+.art--space > * { position: absolute; display: grid; place-items: center; }
+.art--space b { inset: 21% 21%; border-radius: 27%; color: var(--ink); background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--tone, var(--lilac)) 42%, #fff)); box-shadow: inset 0 -0.35em 0.7em color-mix(in srgb, var(--tone, var(--lilac)) 70%, #0000), 0 0.8em 1.4em -0.8em #2a205299; rotate: -7deg; }
+.art--space b .ic, .art--space b .byte-aurora { width: 25cqw; height: 25cqw; max-width: 92px; max-height: 92px; }
+.art--space i { width: 21%; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(150deg, #fff, color-mix(in srgb, var(--tone, var(--lilac)) 70%, #fff)); box-shadow: 0 0.6em 1em -0.6em #2a205288; }
+.art--space i:nth-child(1) { right: 5%; top: 9%; }
+.art--space i:nth-child(2) { left: 5%; bottom: 10%; width: 15%; border-radius: 34%; rotate: 20deg; }
+.art--wide.art--space b { inset: 14% 28%; }
 
-/* The shaft of light. The element's bottom centre is the point it lands on. */
-.beam { position: absolute; width: 0; height: var(--len, 700px); pointer-events: none; transform-origin: 50% 100%; transform: rotate(var(--lean, -20deg)); animation: sway 9s ease-in-out infinite alternate; }
-.beam i { position: absolute; bottom: 0; left: 0; display: block; transform: translateX(-50%); }
-/* The blur sits on the parent of the clipped shape, so the shaft keeps soft edges. */
-.beam i::before { content: ''; position: absolute; inset: 0; }
-.beam__wash { width: 520px; height: 100%; filter: blur(38px); }
-.beam__wash::before { background: linear-gradient(to top, #d9775722, #d977574d 45%, #a34a2c40 78%, transparent); clip-path: polygon(0 0, 100% 0, 51% 100%, 49% 100%); }
-.beam__side { width: 300px; height: 100%; margin-left: 96px; filter: blur(30px); }
-.beam__side::before { background: linear-gradient(to top, #f6c3ac33, #d9775744 50%, transparent); clip-path: polygon(20% 0, 100% 0, 20% 100%, 17% 100%); }
-.beam__shaft { width: 130px; height: 100%; filter: blur(16px); }
-.beam__shaft::before { background: linear-gradient(to top, #fff3ec, #f6c3acb8 22%, #d9775790 62%, transparent 98%); clip-path: polygon(6% 0, 94% 0, 56% 100%, 44% 100%); }
-.beam__core { width: 40px; height: 84%; filter: blur(6px); }
-.beam__core::before { background: linear-gradient(to top, #fff, #ffe9ddd0 26%, #f6c3ac50 66%, transparent); clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%); }
-.beam__flare { width: 150px; height: 150px; margin-bottom: -75px; border-radius: 50%; background: radial-gradient(circle, #fff 0 5%, #ffe3d4cc 14%, #f0a585 26%, #d9775755 44%, transparent 68%); filter: blur(3px); animation: flare 4.6s ease-in-out infinite alternate; }
-@keyframes sway { from { transform: rotate(calc(var(--lean, -20deg) - 1.6deg)); opacity: 0.86; } to { transform: rotate(calc(var(--lean, -20deg) + 1.6deg)); opacity: 1; } }
-@keyframes flare { from { opacity: 0.72; scale: 0.92; } to { opacity: 1; scale: 1.08; } }
+/* A white window in a soft violet frame. */
+.lit { position: relative; border-radius: 28px; padding: 8px; background: var(--lilac); }
 
-/* A panel lit from one corner: the light runs along its rim and dies out. */
-.lit { position: relative; border-radius: 26px; padding: 5px; background: radial-gradient(130% 150% at var(--lx, 0%) 0%, #fff 0, #f8d3c1 7%, #d97757 19%, #6b3a29 38%, var(--line) 60%); }
-
-/* Buttons */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; isolation: isolate; transition: transform 0.45s var(--spring), box-shadow 0.3s ease, background-color 0.2s ease; user-select: none; }
+/* Buttons: a black pill whose arrow sits in its own circle. */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; white-space: nowrap; transition: transform 0.45s var(--spring), background-color 0.2s ease; user-select: none; }
 .btn:active { transform: scale(0.95); transition-duration: 0.12s; }
 .btn__label { display: inline-flex; align-items: center; gap: 8px; }
-.btn__icon { display: grid; transition: transform 0.45s var(--spring); }
-.btn:active .btn__icon { transform: translateX(8px); }
-.btn__ripple { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: #fff; opacity: 0.5; z-index: -1; pointer-events: none; animation: ripple 0.75s var(--out) forwards; }
-@keyframes ripple { to { scale: 26; opacity: 0; } }
-.btn--wide { width: 100%; min-height: 56px; }
-.btn--glow { color: #1b0d07; background: radial-gradient(120% 90% at 50% 116%, #ffeee4 0, #f3ab8d 26%, transparent 58%), linear-gradient(#e38a6b, #cf6847); box-shadow: inset 0 1px 0 #ffe3d499, inset 0 0 0 1px #ffd2bd3d, 0 14px 34px -14px #d97757; }
-.btn--glow::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 30%, #fff8 50%, transparent 70%); translate: -110% 0; animation: sheen 5.5s ease-in-out infinite; }
-@keyframes sheen { 0%, 62% { translate: -110% 0; } 92%, 100% { translate: 110% 0; } }
-.btn__sparks { position: absolute; inset: 0; z-index: -1; }
-.btn__sparks i { position: absolute; bottom: 3px; width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff; opacity: 0; animation: spark calc(1.9s + var(--i) * 0.23s) linear calc(var(--i) * -0.6s) infinite; }
-@keyframes spark { 0% { opacity: 0; transform: none; } 25% { opacity: 0.95; } 100% { opacity: 0; transform: translate(calc((var(--i) - 3.5) * 2px), -26px); } }
-.btn--glass { background: #181818cc; color: var(--ink); }
-.btn--glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: conic-gradient(from var(--turn), #ffe3d4, #d97757 14%, #3a3a3a 34%, #3a3a3a 82%, #ffe3d4); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: turn 5s linear infinite; }
-@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes turn { to { --turn: 360deg; } }
-.btn--plain, .btn--mini { background: var(--ink); color: var(--bg); }
-.btn--mini { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.btn__icon { display: grid; place-items: center; width: 36px; height: 36px; margin-right: -16px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform 0.45s var(--spring); }
+.btn:active .btn__icon { transform: translateX(4px); }
+.btn--wide { width: 100%; min-height: 58px; justify-content: space-between; }
+.btn--wide .btn__icon { width: 42px; height: 42px; }
+.btn--line { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn--line .btn__icon { background: var(--ink); color: #fff; }
+.btn--mini { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.btn--mini .btn__icon { width: 30px; height: 30px; margin-right: -11px; }
 @media (hover: hover) {
   .btn:hover { transform: translateY(-2px); }
-  .btn:hover .btn__icon { transform: translateX(4px); }
-  .btn--glow:hover { box-shadow: inset 0 1px 0 #ffe3d4, inset 0 0 0 1px #ffd2bd66, 0 18px 44px -10px #d97757; }
+  .btn:hover .btn__icon { transform: translateX(3px); }
 }
 
 .pick { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 6px 0 0; border: 0; background: none; color: var(--ink); font-weight: 550; font-size: 14.5px; white-space: nowrap; }
-.pick__mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #4a4a48; transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.5s var(--spring), rotate 0.5s var(--spring); }
+.pick__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--ink); transition: background 0.25s, color 0.25s, transform 0.5s var(--spring), rotate 0.5s var(--spring); }
 .pick:active .pick__mark { transform: scale(0.8); }
-.pick:hover .pick__mark { border-color: var(--hi); }
-.pick.is-on { color: var(--glow); }
-.pick.is-on .pick__mark { background: var(--hi); border-color: var(--hi); color: #1b0d07; rotate: 360deg; }
+.pick:hover .pick__mark { background: #ffffff90; }
+.pick.is-on .pick__mark { background: var(--ink); color: #fff; rotate: 360deg; }
+
+/* The round arrow in a card's corner. */
+.go { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); transition: background 0.25s, color 0.25s, transform 0.45s var(--spring); }
+.go .ic { rotate: -45deg; }
+a:hover > .go, .go:hover { background: var(--ink); color: #fff; }
+a:active > .go, .go:active { transform: scale(0.88); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 14.5px; font-weight: 500; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.4s var(--spring); }
-.chips button:hover { color: var(--ink); border-color: #444; }
+.chips button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 17px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--soft); font-size: 14.5px; font-weight: 550; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.4s var(--spring); }
+.chips button:hover { color: var(--ink); border-color: var(--ink); }
 .chips button:active { transform: scale(0.94); }
-.chips button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chips button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+@keyframes tick { from { opacity: 0; transform: translateX(-10px); } }
+@keyframes risein { from { opacity: 0; transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.001s !important; transition-delay: 0s !important; }

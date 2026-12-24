@@ -1,8 +1,7 @@
 import Title from '../ui/Title'
 import Reveal from '../ui/Reveal'
 import Btn from '../ui/Btn'
-import Beam from '../ui/Beam'
-import Motes from '../ui/Motes'
+import Art from '../ui/Art'
 import ByteAurora from '../components/byte/ByteAurora'
 import Desk, { DESKS } from '../scenes/Desk'
 
@@ -19,13 +18,13 @@ export default function Bento() {
     <section className="wrap">
       <Title lines={['For the person', 'who runs the place']} className="is-center" />
       <div className="bento">
-        <Reveal className="bento__solid">
-          <Motes count={36} color="48 18 8" />
+        <Reveal className="bento__solid is-lilac">
           <h3>The whole day on one dashboard</h3>
           <p>Sales, stock, cash and what needs a look, from the office or from your phone.</p>
+          <Art name="byte-reading" icon="chart-column" />
         </Reveal>
         <Reveal className="bento__tilt" delay={90}>
-          <div className="lit"><Beam className="beam--tilt" /><div inert aria-hidden="true"><Desk desk={DESKS[1]} /></div></div>
+          <div className="lit"><div inert aria-hidden="true"><Desk desk={DESKS[1]} /></div></div>
         </Reveal>
         <Reveal className="bento__feed" delay={60}>
           <h3>Approvals reach you, not the other way round</h3>

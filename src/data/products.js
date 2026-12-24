@@ -14,16 +14,16 @@ export const PRODUCTS = [
     kicker: 'LIVE SYSTEM · UAE',
     title: ['TYPING CENTRE', 'ERP'],
     intro:
-      'Purpose-built for UAE typing centres. Walk-in to invoice, government-fee wallets to staff permissions — one desk, one day, one system.',
+      'Purpose-built for UAE typing centres. Walk-in to invoice, government-fee wallets to staff permissions: one desk, one day, one system.',
     pipe: ['INTAKE', 'ORDER', 'TRACK', 'PAY', 'REPORT'],
     dayTitle: ['THE DAY,', 'MAPPED'],
     dayCopy:
-      'Counter open to close. Same sequence every typing centre already runs — now the software runs it with them.',
+      'Counter open to close. Same sequence every typing centre already runs. Now the software runs it with them.',
     steps: [
       {
         id: '01',
         name: 'CUSTOMER INTAKE',
-        copy: 'Walk-in or establishment. Scan Emirates ID or passport — Gemini fills name, ID, and expiry. Wallet and service history sit on the same file.',
+        copy: 'Walk-in or establishment. Scan Emirates ID or passport, and the name, ID number and expiry fill in on their own. Wallet and service history sit on the same file.',
         points: [
           'Walk-in customers and company establishments',
           'Linked employees under each establishment',
@@ -115,7 +115,7 @@ export const PRODUCTS = [
     status: 'LIVE',
     group: 'desk',
     stackCopy:
-      'Floor, food POS, kitchen display, recipes, delivery, and cash shifts — one service line from guest to ledger.',
+      'Floor, food POS, kitchen display, recipes, delivery, and cash shifts: one service line from guest to ledger.',
     eyebrow: 'CAFETERIA & RESTAURANT',
     kicker: 'FOOD SERVICE · UAE',
     title: ['CAFETERIA &', 'RESTAURANT'],
@@ -180,7 +180,7 @@ export const PRODUCTS = [
     modulesTitle: '10 MODULES',
     modules: [
       { id: '01', name: 'SERVICE OVERVIEW', copy: 'Live sales, open orders, kitchen queue, and tables in service.' },
-      { id: '02', name: 'FOOD POS', copy: 'Dine-in, takeaway, delivery, Talabat, Noon Food — one ticket.' },
+      { id: '02', name: 'FOOD POS', copy: 'Dine-in, takeaway, delivery, Talabat, Noon Food: one ticket.' },
       { id: '03', name: 'TABLES & FLOOR', copy: 'Floor map, covers, and table status through the night.' },
       { id: '04', name: 'KITCHEN DISPLAY', copy: 'Fire line for queued, preparing, and ready items.' },
       { id: '05', name: 'MENU & RECIPES', copy: 'Dishes, modifiers, and recipes that hit ingredient stock.' },
@@ -188,7 +188,7 @@ export const PRODUCTS = [
       { id: '07', name: 'DELIVERY ORDERS', copy: 'Own riders plus aggregator references on the same board.' },
       { id: '08', name: 'STAFF & SHIFTS', copy: 'Service, kitchen, and leadership roles with cash shifts.' },
       { id: '09', name: 'RESTAURANT REPORTS', copy: 'Day sales, channels, and VAT for the food desk.' },
-      { id: '10', name: 'CONTROLS & AUDIT', copy: 'Who can void, discount, and close — and a trail when they do.' },
+      { id: '10', name: 'CONTROLS & AUDIT', copy: 'Who can void, discount, and close, and a trail when they do.' },
     ],
     extras: [
       'Guest directory with phone and loyalty-ready profiles',
@@ -200,7 +200,7 @@ export const PRODUCTS = [
     ],
     ctaTitle: 'Put the service line on 4TP.',
     ctaCopy:
-      'Cafeteria or full restaurant. Floor, kitchen, delivery, and books in one system — not a till plus a notebook.',
+      'Cafeteria or full restaurant. Floor, kitchen, delivery, and books in one system, instead of a till and a notebook.',
   },
   {
     slug: 'retail',
@@ -217,11 +217,11 @@ export const PRODUCTS = [
     kicker: 'RETAIL COUNTER · UAE',
     title: ['RETAIL', 'POS'],
     intro:
-      'A barcode-first shop counter with live warehouse stock, selling units, customer accounts, and a close you can hand to accounts. Walk-in or credit — the shelf and the till stay in step.',
+      'A barcode-first shop counter with live warehouse stock, selling units, customer accounts, and a close you can hand to accounts. Walk-in or credit, the shelf and the till stay in step.',
     pipe: ['SCAN', 'CART', 'STOCK', 'PAY', 'CLOSE'],
     dayTitle: ['THE COUNTER', 'MAPPED'],
     dayCopy:
-      'Open the till, scan the shelf, take cash or credit, close the day. Stock moved when the sale posted — not tonight in a spreadsheet.',
+      'Open the till, scan the shelf, take cash or credit, close the day. Stock moved when the sale posted, not tonight in a spreadsheet.',
     steps: [
       {
         id: '01',
@@ -325,7 +325,7 @@ export const PRODUCTS = [
       {
         id: '01',
         name: 'LOAD THE VAN',
-        copy: 'Warehouse picks for a van. Load requests, confirmations, and van inventory that belongs to that vehicle — not a shared pile the whole company guesses at.',
+        copy: 'Warehouse picks for a van. Load requests, confirmations, and van inventory that belongs to that vehicle alone.',
         points: [
           'Van as its own stock location',
           'Load from warehouse with a confirmation',
@@ -379,7 +379,7 @@ export const PRODUCTS = [
       { id: '02', name: 'LOAD VAN', copy: 'Warehouse to van, with a request and a confirm.' },
       { id: '03', name: 'UNLOAD VAN', copy: 'Leftovers back to warehouse at close of route.' },
       { id: '04', name: 'ROUTES', copy: 'Build routes, assign a van, park customers as stops.' },
-      { id: '05', name: 'MY ROUTE', copy: 'Today’s path for the driver — visit list, not a spreadsheet.' },
+      { id: '05', name: 'MY ROUTE', copy: 'Today’s path for the driver, as a visit list.' },
       { id: '06', name: 'QUICK SALE', copy: 'Guided customer sale and receipt in the field.' },
       { id: '07', name: 'VAN POS', copy: 'Full van-sales POS: catalog, credit, inventory, reports.' },
       { id: '08', name: 'CUSTOMERS', copy: 'Route assignment, credit terms, and balances.' },
@@ -398,7 +398,7 @@ export const PRODUCTS = [
     ],
     ctaTitle: 'Put the route on 4TP.',
     ctaCopy:
-      'Load, sell, collect, unload. Van sales with warehouse truth — not a van book and a hope.',
+      'Load, sell, collect, unload. Van sales that always match the warehouse.',
   },
   {
     slug: 'construction',

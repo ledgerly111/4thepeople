@@ -5,10 +5,10 @@ import Logo from '../brand/Logo'
 import { useInView } from '../lib/hooks'
 
 const NODES = [
-  { icon: 'cash-register', name: 'Sell', copy: 'Counter, table, van or quotation' },
-  { icon: 'boxes-stacked', name: 'Stock', copy: 'Every shelf, store and vehicle' },
-  { icon: 'building-columns', name: 'Money', copy: 'Cash, bank, cheques and VAT' },
-  { icon: 'users', name: 'People', copy: 'Shifts, access and approvals' },
+  { icon: 'cash-register', tone: 'orange', name: 'Sell', copy: 'Counter, table, van or quotation' },
+  { icon: 'boxes-stacked', tone: 'mint', name: 'Stock', copy: 'Every shelf, store and vehicle' },
+  { icon: 'building-columns', tone: 'yellow', name: 'Money', copy: 'Cash, bank, cheques and VAT' },
+  { icon: 'users', tone: 'sky', name: 'People', copy: 'Shifts, access and approvals' },
 ]
 // Traces leaving the chip: [side, offset, run, bend].
 const TRACES = [[-1, -34, 46, -26], [-1, -14, 70, -14], [-1, 14, 58, 16], [-1, 34, 40, 30], [1, -40, 62, -30], [1, -22, 96, -20], [1, 0, 120, 0], [1, 22, 88, 22], [1, 40, 54, 34]]
@@ -32,15 +32,9 @@ export default function Circuit() {
             {[-50, -25, 0, 25, 50].flatMap((x) => [-1, 1].map((s) => <path key={`${x}${s}`} d={`M${x} ${s * 84} V${s * (108 + Math.abs(x) * 0.4)}`} className="trace" />))}
           </g>
         </svg>
-        <svg className="circuit__tall" viewBox="0 0 340 120" preserveAspectRatio="none" aria-hidden="true">
-          {[42, 127, 212, 297].map((x, i) => {
-            const d = `M${x} 0 V36 Q${x} 60 ${x + (170 - x) * 0.3} 60 H${170 - (170 - x) * 0.12} Q170 60 170 84 V120`
-            return <g key={x}><path d={d} className="pipe" /><path d={d} className="pipe pipe--in" /><path d={d} className="pipe pipe--pulse" pathLength="100" style={{ '--i': i }} /></g>
-          })}
-        </svg>
         <div className="circuit__nodes">
           {NODES.map((n, i) => (
-            <Reveal key={n.name} className="node" delay={i * 90}><Icon name={n.icon} size={16} /><strong>{n.name}</strong><small>{n.copy}</small></Reveal>
+            <Reveal key={n.name} className={`node is-${n.tone}`} delay={i * 90}><Icon name={n.icon} size={19} /><strong>{n.name}</strong><small>{n.copy}</small></Reveal>
           ))}
         </div>
         <div className="chip"><span><Logo /></span></div>

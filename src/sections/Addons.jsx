@@ -3,7 +3,22 @@ import { ADDONS } from '../data/packages'
 import Title from '../ui/Title'
 import Reveal from '../ui/Reveal'
 import Icon from '../ui/Icon'
+import Art from '../ui/Art'
 import PickButton from '../ui/PickButton'
+
+export function AddonCard({ addon: a, ...rest }) {
+  return (
+    <Reveal as="li" className={`addon is-${a.tone}`} {...rest}>
+      <Art name={a.slug === 'e-invoicing' ? 'einvoice-base' : a.slug} icon={a.icon} />
+      <h3>{a.name}</h3>
+      <p>{a.line}</p>
+      <div className="addon__foot">
+        {a.slug === 'e-invoicing' ? <span>Base comes with every plan</span> : <PickButton slug={a.slug} />}
+        {a.to ? <Link to={a.to} className="go" aria-label={`${a.name} details`}><Icon name="arrow-right" size={14} /></Link> : null}
+      </div>
+    </Reveal>
+  )
+}
 
 export default function Addons() {
   return (
@@ -12,19 +27,7 @@ export default function Addons() {
         <Title lines={['Add what you need']} />
         <p className="lede">These sit on top of any package, or start on their own.</p>
       </div>
-      <ul className="addons__row">
-        {ADDONS.map((a, i) => (
-          <Reveal as="li" key={a.slug} className="addon" delay={(i % 3) * 70}>
-            <span className="addon__icon"><Icon name={a.icon} size={20} /></span>
-            <h3>{a.name}</h3>
-            <p>{a.line}</p>
-            <div className="addon__foot">
-              <PickButton slug={a.slug} />
-              {a.page ? <Link to={`/${a.slug}`} className="more">Details <Icon name="arrow-right" size={12} /></Link> : null}
-            </div>
-          </Reveal>
-        ))}
-      </ul>
+      <ul className="addons__row">{ADDONS.map((a, i) => <AddonCard key={a.slug} addon={a} delay={(i % 3) * 70} />)}</ul>
     </section>
   )
 }

@@ -9,9 +9,9 @@ import { reducedMotion } from '../lib/hooks'
 import { usePlan } from '../lib/plan'
 
 const SECTIONS = [
-  { key: 'packages', title: 'Packages', items: PACKAGES.map((p) => ({ to: `/${p.slug}`, icon: p.icon, label: p.name })) },
-  { key: 'addons', title: 'Add-ons', items: ADDONS.filter((a) => a.page).map((a) => ({ to: `/${a.slug}`, icon: a.icon, label: a.name })) },
-  { key: 'site', title: 'This site', items: [{ to: '/', icon: 'house', label: 'Home' }, { to: '/#features', icon: 'list-check', label: 'All the features' }, { to: '/#contact', icon: 'envelope', label: 'Contact' }] },
+  { key: 'packages', title: 'Packages', items: PACKAGES.map((p) => ({ to: p.to, icon: p.icon, tone: p.tone, label: p.name })) },
+  { key: 'addons', title: 'Add-ons', items: ADDONS.filter((a) => a.to).map((a) => ({ to: a.to, icon: a.icon, tone: a.tone, label: a.name })) },
+  { key: 'site', title: 'This site', items: [{ to: '/', icon: 'house', label: 'Home' }, { to: '/plans', icon: 'layer-group', label: 'Plans' }, { to: '/features', icon: 'list-check', label: 'All the features' }, { to: '/contact', icon: 'envelope', label: 'Contact' }] },
 ]
 
 // The home page opens on the packages: that is what people come to the menu for.
@@ -109,8 +109,7 @@ export default function Sidebar({ open, setOpen }) {
         </button>
       </div>
       <nav ref={panel} id="sidebar" className="sb" aria-label="Site" inert={!open} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
-        <span className="sb__edge" aria-hidden="true" />
-        <Link data-row to="/#packages" onClick={close} className="sb__row sb__quick"><Icon name="cubes-stacked" size={16} /><span>Choose a package</span></Link>
+        <Link data-row to="/plans" onClick={close} className="sb__row sb__quick"><span>See the plans</span><i className="go"><Icon name="arrow-right" size={13} /></i></Link>
         <div className="sb__groups">
           {SECTIONS.map((s) => {
             const isOpen = section === s.key
@@ -122,7 +121,7 @@ export default function Sidebar({ open, setOpen }) {
                     {s.items.map((item, i) => (
                       <li key={item.to} style={{ '--i': i }}>
                         <Link to={item.to} onClick={close} className={`sb__row ${here === item.to ? 'is-here' : ''}`} aria-current={here === item.to ? 'page' : undefined}>
-                          <Icon name={item.icon} size={16} /><span>{item.label}</span>
+                          <i className={`sb__dot is-${item.tone ?? 'none'}`}><Icon name={item.icon} size={15} /></i><span>{item.label}</span>
                           {picked.includes(item.to.slice(1)) ? <em>Added</em> : null}
                         </Link>
                       </li>

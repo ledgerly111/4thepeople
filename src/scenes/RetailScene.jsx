@@ -5,12 +5,12 @@ import Win from './Win'
 
 const TIMES = [1000, 1300, 1300, 1500, 1200, 2600]
 const GOODS = [
-  { name: 'Basmati rice 5 kg', price: 38.5, art: 'bag', hue: '#e0b05a' },
-  { name: 'Water 1.5 L × 6', price: 12, art: 'bottle', hue: '#7fb2e6' },
-  { name: 'Dates 500 g', price: 18, art: 'box', hue: '#d97757' },
-  { name: 'Cooking oil 1.8 L', price: 16.75, art: 'bottle', hue: '#e0b05a' },
-  { name: 'Tea bags × 100', price: 14.5, art: 'box', hue: '#8dceb0' },
-  { name: 'Laundry powder', price: 27, art: 'bag', hue: '#8e84ea' },
+  { name: 'Basmati rice 5 kg', price: 38.5, art: 'bag', hue: '#ffbe5c' },
+  { name: 'Water 1.5 L × 6', price: 12, art: 'bottle', hue: '#a5ccff' },
+  { name: 'Dates 500 g', price: 18, art: 'box', hue: '#fc7f4b' },
+  { name: 'Cooking oil 1.8 L', price: 16.75, art: 'bottle', hue: '#ffbe5c' },
+  { name: 'Tea bags × 100', price: 14.5, art: 'box', hue: '#7fd6a0' },
+  { name: 'Laundry powder', price: 27, art: 'bag', hue: '#8f74e0' },
 ]
 
 export default function RetailScene({ play }) {

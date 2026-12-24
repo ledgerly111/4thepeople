@@ -5,7 +5,7 @@ import Win from './Win'
 const TIMES = [1300, 1900, 1400, 1700, 2800]
 // Luhn's textbook example number, so the check digit really does check.
 const IMEI = '490154203237518'
-const COLOURS = ['#3a3a3c', '#8e84ea', '#d97757', '#8dceb0']
+const COLOURS = ['#3a3a3c', '#8f74e0', '#fc7f4b', '#7fd6a0']
 
 export default function MobileScene({ play }) {
   const step = useSteps(TIMES, play)

@@ -3,16 +3,12 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Title from '../ui/Title'
 import Btn from '../ui/Btn'
-import Beam from '../ui/Beam'
-import Motes from '../ui/Motes'
 import Reveal from '../ui/Reveal'
+import Art from '../ui/Art'
 import Desk, { DESKS } from '../scenes/Desk'
 import { reducedMotion } from '../lib/hooks'
 
 gsap.registerPlugin(ScrollTrigger)
-
-// Motes gather along the line from the top left corner to the window's corner.
-const alongBeam = (x, y) => Math.max(0.1, 1 - Math.abs(x - y * 0.24) * 4.5)
 
 export default function Hero() {
   const [slug, setSlug] = useState(DESKS[0].slug)
@@ -24,35 +20,36 @@ export default function Hero() {
   useEffect(() => {
     if (!auto || reducedMotion()) return undefined
     const timer = setInterval(() => {
-      if (!document.hidden && window.scrollY < window.innerHeight) setSlug((s) => DESKS[(DESKS.findIndex((d) => d.slug === s) + 1) % DESKS.length].slug)
-    }, 4600)
+      if (!document.hidden && window.scrollY < window.innerHeight * 0.8) setSlug((s) => DESKS[(DESKS.findIndex((d) => d.slug === s) + 1) % DESKS.length].slug)
+    }, 5200)
     return () => clearInterval(timer)
   }, [auto])
 
   useEffect(() => {
     if (reducedMotion()) return undefined
     const ctx = gsap.context(() => {
-      gsap.fromTo(win.current, { rotateX: 9, y: 0 }, { rotateX: 0, y: -46, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: '+=620', scrub: 0.4 } })
+      gsap.fromTo(win.current, { rotateX: 9, y: 0 }, { rotateX: 0, y: -40, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: '+=620', scrub: 0.3 } })
+      gsap.to('.hero__art', { y: -70, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: '+=700', scrub: 0.3 } })
     }, root)
     return () => ctx.revert()
   }, [])
 
   return (
     <section ref={root} className="hero">
-      <Motes className="hero__motes" count={110} spread={alongBeam} />
+      <div className="hero__art is-l is-orange"><Art name="restaurant" icon="utensils" eager /></div>
+      <div className="hero__art is-r is-sky"><Art name="van-sales" icon="truck" eager /></div>
       <div className="hero__copy">
-        <Title as="h1" lines={['*Every counter,*', 'one system']} className="title--xl" />
-        <Reveal as="p" className="hero__sub" delay={350}>
+        <Title as="h1" lines={['Every counter,', '*one system*']} className="title--xl" />
+        <Reveal as="p" className="hero__sub" delay={250}>
           4TP builds ready packages for shops, restaurants, vans, building sites and typing centres in the UAE, with the accounts already behind them.
         </Reveal>
-        <Reveal className="hero__cta" delay={480}>
-          <Btn href="#packages" icon="arrow-down">See the packages</Btn>
-          <Btn to="/#contact" variant="glass" icon={null}>Talk to 4TP</Btn>
+        <Reveal className="hero__cta" delay={360}>
+          <Btn to="#packages" icon="arrow-down">See the packages</Btn>
+          <Btn to="/plans" variant="line">Plans</Btn>
         </Reveal>
       </div>
       <div className="hero__stage">
         <div ref={win} className="lit hero__win">
-          <Beam className="beam--hero" />
           <Desk desk={desk} onPick={(s) => { setAuto(false); setSlug(s) }} />
         </div>
       </div>

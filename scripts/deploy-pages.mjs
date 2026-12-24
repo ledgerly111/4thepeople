@@ -11,12 +11,12 @@ const origin = execSync('git remote get-url origin').toString().trim()
 const commit = execSync('git rev-parse --short HEAD').toString().trim()
 
 run('npx vite build', { env: { ...process.env, SITE_BASE: '/4thepeople/' } })
-// Every package page gets its own file (retail.html answers /4thepeople/retail), so it is served
+// Every page gets its own file (retail.html answers /4thepeople/retail), so it is served
 // as a real page and search engines keep it. Any other address falls to 404.html, also the app.
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
-const { PAGES } = await vite.ssrLoadModule('/src/data/packages.js')
+const { PAGES, SCREENS } = await vite.ssrLoadModule('/src/data/packages.js')
 await vite.close()
-for (const page of PAGES) copyFileSync('dist/index.html', `dist/${page.slug}.html`)
+for (const page of [...PAGES, ...SCREENS]) copyFileSync('dist/index.html', `dist/${page.slug}.html`)
 copyFileSync('dist/index.html', 'dist/404.html')
 writeFileSync('dist/.nojekyll', '')
 

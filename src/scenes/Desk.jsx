@@ -34,7 +34,7 @@ function Chart({ desk }) {
     <div className="desk__plot">
       <svg viewBox={`0 0 ${X} ${Y}`} preserveAspectRatio="none">
         <defs>
-          <linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d97757" stopOpacity=".34" /><stop offset="1" stopColor="#d97757" stopOpacity="0" /></linearGradient>
+          <linearGradient id={id} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8f74e0" stopOpacity=".3" /><stop offset="1" stopColor="#8f74e0" stopOpacity="0" /></linearGradient>
         </defs>
         {[0.25, 0.5, 0.75].map((g) => <line key={g} x1="0" x2={X} y1={Y * g} y2={Y * g} className="desk__grid" />)}
         <path key={`f${desk.slug}`} className="desk__fill" d={`${toPath(desk.a)} L${X} ${Y} L0 ${Y}Z`} fill={`url(#${id})`} />

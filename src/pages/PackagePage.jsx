@@ -6,8 +6,7 @@ import { PACKAGES, TYPING_SERVICES } from '../data/packages'
 import Title from '../ui/Title'
 import Reveal from '../ui/Reveal'
 import Btn from '../ui/Btn'
-import Beam from '../ui/Beam'
-import Motes from '../ui/Motes'
+import Art from '../ui/Art'
 import Icon from '../ui/Icon'
 import PickButton from '../ui/PickButton'
 import Scene from '../scenes/Scene'
@@ -16,7 +15,6 @@ import { usePlan } from '../lib/plan'
 import { reducedMotion } from '../lib/hooks'
 
 gsap.registerPlugin(ScrollTrigger)
-const alongBeam = (x, y) => Math.max(0.08, 1 - Math.abs(x - 0.42 - y * 0.12) * 5)
 
 export default function PackagePage({ pkg }) {
   const line = useRef(null)
@@ -24,7 +22,7 @@ export default function PackagePage({ pkg }) {
   const isCustom = pkg.slug === 'custom-software'
   const others = PACKAGES.filter((p) => p.slug !== pkg.slug)
 
-  // The light runs down the day as you scroll and wakes each step.
+  // The line fills down the day as you scroll and wakes each step.
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo('.day__light', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: line.current, start: 'top 68%', end: 'bottom 68%', scrub: reducedMotion() ? true : 0.4 } })
@@ -35,19 +33,18 @@ export default function PackagePage({ pkg }) {
 
   return (
     <>
-      <section className="phero">
-        <Motes count={64} spread={alongBeam} />
+      <section className={`phero is-${pkg.tone}`}><div className="phero__in">
         <div className="phero__copy">
-          <span className="phero__icon"><Icon name={pkg.icon} size={24} /></span>
+          <div className="phero__art"><Art name={pkg.slug} icon={pkg.icon} eager /></div>
           <Title as="h1" lines={[pkg.name]} className="title--xl" />
           <Reveal as="p" className="hero__sub" delay={250}>{pkg.intro}</Reveal>
           <Reveal className="hero__cta" delay={360}>
-            <Btn href="#contact" onClick={() => add(pkg.slug)}>{isCustom ? 'Start a brief' : 'Request this package'}</Btn>
-            <Btn href="#inside" variant="glass" icon="arrow-down">What is inside</Btn>
+            <Btn to="#contact" onClick={() => add(pkg.slug)}>{isCustom ? 'Start a brief' : 'Request this package'}</Btn>
+            <Btn to="#inside" variant="line" icon="arrow-down">What is inside</Btn>
           </Reveal>
         </div>
-        <Reveal className="phero__scene lit" delay={200} kind="fade"><Beam className="beam--page" /><Scene name={pkg.scene} label={`Example of the ${pkg.name} screens in 4TP`} /></Reveal>
-      </section>
+        <Reveal className="phero__scene lit" delay={200} kind="fade"><Scene name={pkg.scene} label={`Example of the ${pkg.name} screens in 4TP`} /></Reveal>
+      </div></section>
 
       {pkg.slug === 'typing-center-erp' ? (
         <section className="wrap services">
@@ -85,14 +82,14 @@ export default function PackagePage({ pkg }) {
           {pkg.modules.map((m, i) => <Reveal as="li" key={m.name} delay={(i % 4) * 55}><h3>{m.name}</h3><p>{m.copy}</p></Reveal>)}
         </ul>
         {pkg.extras.length ? (
-          <div className="inside__also"><h3>Also included</h3><ul>{pkg.extras.map((e) => <li key={e}><Icon name="check" size={11} />{e}</li>)}</ul></div>
+          <div className={`inside__also is-${pkg.tone}`}><h3>Also included</h3><ul>{pkg.extras.map((e) => <li key={e}><Icon name="check" size={11} />{e}</li>)}</ul></div>
         ) : null}
       </section>
 
       <section className="wrap others">
         <h2>Other packages</h2>
         <div className="others__row">
-          {others.map((p) => <Link key={p.slug} to={`/${p.slug}`}><Icon name={p.icon} size={18} /><strong>{p.name}</strong><Icon name="arrow-right" size={12} /></Link>)}
+          {others.map((p) => <Link key={p.slug} to={p.to} className={`is-${p.tone}`}><Icon name={p.icon} size={19} /><strong>{p.name}</strong><i className="go"><Icon name="arrow-right" size={13} /></i></Link>)}
         </div>
       </section>
       <Contact />
