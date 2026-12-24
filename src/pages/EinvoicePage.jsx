@@ -1,3 +1,4 @@
+import Art from '../ui/Art'
 import Title from '../ui/Title'
 import { Deadline, EinvoicePlans, Trip, WhatCounts } from '../sections/Einvoice'
 import Contact from '../sections/Contact'
@@ -8,6 +9,8 @@ export default function EinvoicePage() {
   return (
     <>
       <header className="pagehead">
+        <div className="hero__art is-l is-sky"><Art name="einvoice-base" icon="file-signature" eager /></div>
+        <div className="hero__art is-r is-yellow"><Art name="deadline" icon="clock" eager /></div>
         <Title as="h1" lines={['E-invoicing', 'for the UAE']} className="title--xl" />
         <p className="hero__sub">Make the invoice in 4TP as you do today. It goes out as an e-invoice through your accredited service provider. Three plans, opening soon.</p>
       </header>

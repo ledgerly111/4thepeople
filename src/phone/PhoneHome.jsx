@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ADDONS, CORE, PACKAGES } from '../data/packages'
 import Art from '../ui/Art'
 import Btn from '../ui/Btn'
 import Icon from '../ui/Icon'
 import PickButton from '../ui/PickButton'
+import { fetchLater } from '../ui/pictures'
 import { AddonCard } from '../sections/Addons'
 import BusinessRow from './BusinessRow'
 import Live from './Live'
@@ -14,6 +16,7 @@ const POPS = ['Table 4 paid', 'Van 3 at stop 2', 'Stock moved']
 export default function PhoneHome() {
   const { business: slug, setBusiness } = usePlan()
   const pkg = PACKAGES.find((p) => p.slug === slug)
+  useEffect(() => fetchLater(PACKAGES.map((p) => p.slug)), [])
 
   return (
     <div className="ph">

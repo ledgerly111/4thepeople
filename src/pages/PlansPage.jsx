@@ -12,6 +12,7 @@ export default function PlansPage() {
     <>
       <header className="pagehead">
         <div className="hero__art is-l is-pink"><Art name="price-soon" icon="wallet" eager /></div>
+        <div className="hero__art is-r"><Art name="enterprise" icon="building-columns" eager /></div>
         <Title as="h1" lines={['Pick your plan']} className="title--xl" />
         <p className="hero__sub">One monthly subscription for each company, not for each person. We will announce the prices soon. Ask now and we will come back to you with yours.</p>
         <InAll />

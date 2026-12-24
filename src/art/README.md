@@ -1,8 +1,14 @@
 # Pictures
 
-Put a picture here with one of these names and it appears on the site at the next build.
-Square, transparent background, WebP, 640 x 640 (`street` is 960 x 640).
+A picture here is matched by its file name and appears at the next build. To change one, replace the
+file and keep the name. Without a file, the site draws a soft tile with an icon in its place.
 
-street, typing-center-erp, restaurant, retail, van-sales, mobile-shops, construction, warehouse,
-books, einvoice-base, einvoice-plus, einvoice-ultra, byte-ai, byte-reading, crm, mcp-server,
-cheques, scan-studio, custom-software, price-soon, deadline, support, enterprise
+WebP, transparent background, 640 x 640, the object filling the frame. `street` is 1080 x 720 and
+the four `shape-` pictures are 280 x 280.
+
+- Businesses: typing-center-erp, restaurant, retail, van-sales, mobile-shops, construction,
+  warehouse, books, enterprise
+- E-invoicing: einvoice-base, einvoice-plus, einvoice-ultra, deadline
+- Add-ons: byte-ai, crm, mcp-server, cheques, scan-studio, custom-software
+- Elsewhere: street (phone home and the desktop form), byte-reading, price-soon, support,
+  shape-ring, shape-ball, shape-star, shape-cube

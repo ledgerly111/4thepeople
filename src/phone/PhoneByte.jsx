@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PAGES } from '../data/packages'
-import ByteAurora from '../components/byte/ByteAurora'
+import Art from '../ui/Art'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
 import { usePlan } from '../lib/plan'
@@ -28,7 +28,7 @@ export default function PhoneByte() {
   return (
     <div className="ph pb">
       <header className="pb__top">
-        <ByteAurora size={84} state={busy ? 'thinking' : 'static'} title="BYTE AI" />
+        <Art name="byte-ai" icon="byte" eager />
         <h1>Ask BYTE</h1>
         <p>It reads your live figures and answers in English or Arabic. Nothing changes until you say yes.</p>
       </header>

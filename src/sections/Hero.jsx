@@ -10,6 +10,8 @@ import { reducedMotion } from '../lib/hooks'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const SHAPES = ['ball', 'star', 'cube', 'ring']
+
 export default function Hero() {
   const [slug, setSlug] = useState(DESKS[0].slug)
   const [auto, setAuto] = useState(true)
@@ -38,6 +40,7 @@ export default function Hero() {
     <section ref={root} className="hero">
       <div className="hero__art is-l is-orange"><Art name="restaurant" icon="utensils" eager /></div>
       <div className="hero__art is-r is-sky"><Art name="van-sales" icon="truck" eager /></div>
+      {SHAPES.map((s) => <div key={s} className={`hero__art is-shape is-${s}`}><Art name={`shape-${s}`} eager /></div>)}
       <div className="hero__copy">
         <Title as="h1" lines={['Every counter,', '*one system*']} className="title--xl" />
         <Reveal as="p" className="hero__sub" delay={250}>
