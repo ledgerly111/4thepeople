@@ -3,22 +3,22 @@ export const PRODUCTS = [
     slug: 'typing-center-erp',
     id: '01',
     icon: 'document',
-    name: 'TYPING CENTER ERP',
-    label: 'Typing Center ERP',
-    short: 'Typing centers',
+    name: 'TYPING CENTRE ERP',
+    label: 'Typing Centre ERP',
+    short: 'Typing centres',
     status: 'LIVE',
     group: 'desk',
     stackCopy:
-      'Work orders, government-fee wallets, invoicing, staff control. Purpose-built for UAE typing centers.',
-    eyebrow: 'TYPING CENTER ERP',
+      'Work orders, government-fee wallets, invoicing, staff control. Purpose-built for UAE typing centres.',
+    eyebrow: 'TYPING CENTRE ERP',
     kicker: 'LIVE SYSTEM · UAE',
-    title: ['TYPING CENTER', 'ERP'],
+    title: ['TYPING CENTRE', 'ERP'],
     intro:
-      'Purpose-built for UAE typing centers. Walk-in to invoice, government-fee wallets to staff permissions — one desk, one day, one system.',
+      'Purpose-built for UAE typing centres. Walk-in to invoice, government-fee wallets to staff permissions — one desk, one day, one system.',
     pipe: ['INTAKE', 'ORDER', 'TRACK', 'PAY', 'REPORT'],
     dayTitle: ['THE DAY,', 'MAPPED'],
     dayCopy:
-      'Counter open to close. Same sequence every typing center already runs — now the software runs it with them.',
+      'Counter open to close. Same sequence every typing centre already runs — now the software runs it with them.',
     steps: [
       {
         id: '01',
@@ -71,7 +71,7 @@ export const PRODUCTS = [
         ],
       },
     ],
-    modulesTitle: '16 MODULES',
+    modulesTitle: '17 MODULES',
     modules: [
       { id: '01', name: 'ACTION CENTER', copy: 'One queue: waiting documents, pending payments, due reminders, shared work orders, collections.' },
       { id: '02', name: 'WORK ORDERS', copy: 'Statuses, staff pickup, reminders, public status links, colleague share.' },
@@ -89,6 +89,7 @@ export const PRODUCTS = [
       { id: '14', name: 'MOBILE DESK', copy: 'Responsive dashboards, bottom nav, quick-create, and task screens.' },
       { id: '15', name: 'REMINDERS', copy: 'Documents, payments, renewals, applications, appointments, follow-ups.' },
       { id: '16', name: 'PUBLIC LINKS', copy: 'Customer status page: service state, payment pending, last update, office contact.' },
+      { id: '17', name: 'E-INVOICING', copy: 'Invoices billed to companies become PINT AE e-invoices and go to your Accredited Service Provider.' },
     ],
     extras: [
       'Quick Create canvas for counter speed',
@@ -102,7 +103,7 @@ export const PRODUCTS = [
     ],
     ctaTitle: 'Put the counter on 4TP.',
     ctaCopy:
-      'Same workflow your staff already know. Wallets, VAT, government fees, and permissions built for how typing centers in the Emirates actually run.',
+      'Same workflow your staff already know. Wallets, VAT, government fees, and permissions built for how typing centres in the Emirates actually run.',
   },
   {
     slug: 'restaurant',

@@ -1,0 +1,59 @@
+import { useRef, useState } from 'react'
+import { PACKAGES } from '../data/packages'
+import Title from '../ui/Title'
+import Reveal from '../ui/Reveal'
+import Btn from '../ui/Btn'
+import Icon from '../ui/Icon'
+import Scene from '../scenes/Scene'
+import PickButton from '../ui/PickButton'
+
+// Desktop: the packages sit in a rail like the app's sidebar, and the picked one plays beside it.
+export default function Packages() {
+  const [slug, setSlug] = useState(PACKAGES[0].slug)
+  const tabs = useRef({})
+  const pkg = PACKAGES.find((p) => p.slug === slug)
+  const at = PACKAGES.indexOf(pkg)
+
+  const onKey = (event) => {
+    const move = { ArrowDown: 1, ArrowUp: -1 }[event.key]
+    if (!move) return
+    event.preventDefault()
+    const next = PACKAGES[(at + move + PACKAGES.length) % PACKAGES.length].slug
+    setSlug(next)
+    tabs.current[next].focus()
+  }
+
+  return (
+    <section id="packages" className="wrap packs">
+      <Title lines={['Our services,', 'packed by business']} className="is-center" />
+      <Reveal as="p" className="lede is-center">Pick the package that looks like your day. Each one is complete: the screens your staff use, the stock behind them and the books at the end.</Reveal>
+      <Reveal className="packs__panel" kind="fade">
+        <div className="packs__rail" role="tablist" aria-label="Packages" aria-orientation="vertical" onKeyDown={onKey}>
+          <span className="packs__on" style={{ '--at': at }} aria-hidden="true" />
+          {PACKAGES.map((p) => (
+            <button key={p.slug} ref={(n) => { tabs.current[p.slug] = n }} type="button" role="tab" id={`tab-${p.slug}`} aria-selected={p.slug === slug} aria-controls="package-panel" tabIndex={p.slug === slug ? 0 : -1} onClick={() => setSlug(p.slug)}>
+              <Icon name={p.icon} size={17} /><span>{p.short ?? p.name}</span><small>{p.modules.length}</small>
+            </button>
+          ))}
+          <p className="packs__key">The number is how many tools come in the package.</p>
+        </div>
+        <div className="packs__stage" role="tabpanel" id="package-panel" aria-labelledby={`tab-${slug}`} key={slug}>
+          <Scene name={pkg.scene} label={`Example of the ${pkg.name} screens in 4TP`} />
+          <div className="packs__info">
+            <div>
+              <h3>{pkg.name}</h3>
+              <p>{pkg.line}</p>
+              <div className="packs__cta">
+                <Btn to={`/${pkg.slug}`} variant="plain">Open the package</Btn>
+                <PickButton slug={pkg.slug} />
+              </div>
+            </div>
+            <ul className="ticks">
+              {pkg.modules.map((m, i) => <li key={m.name} style={{ '--i': i }}><Icon name="check" size={11} />{m.name}</li>)}
+            </ul>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  )
+}
