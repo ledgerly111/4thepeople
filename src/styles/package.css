@@ -3,7 +3,7 @@
 .phero__in { display: grid; grid-template-columns: 0.84fr 1.16fr; align-items: center; gap: 48px; width: min(1200px, 100% - 40px); min-height: min(820px, 96svh); margin: auto; padding: 116px 0 56px; }
 .phero .title--xl { font-size: clamp(42px, 5vw, 66px); } .phero .hero__sub { margin-inline: 0; font-size: 17px; color: var(--ink); text-wrap: pretty; } .phero .hero__cta { justify-content: flex-start; }
 .phero__art { width: 200px; margin: 0 0 2px -22px; }
-.phero__scene { min-width: 0; background: #ffffff8c; } .phero__scene .scene { --h: 440px; --wr: 22px; }
+.phero__film { width: min(100%, max(340px, 100svh - 232px)); margin-left: auto; } .phero__film .film { border-radius: 36px; box-shadow: 0 0 0 8px #ffffff66; } .phero__film .story__steps { margin-top: 18px; } .phero__film .story__steps button { background: #ffffff80; }
 
 .services ul { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; } .services li { padding: 13px 20px; border-radius: 99px; background: var(--paper); font-weight: 550; } .services li:nth-child(4n + 1) { background: var(--lilac); } .services li:nth-child(5n + 3) { background: var(--yellow); } .services > p { margin-top: 20px; color: var(--muted); max-width: 60ch; }
 

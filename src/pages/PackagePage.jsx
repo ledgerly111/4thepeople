@@ -9,7 +9,7 @@ import Btn from '../ui/Btn'
 import Art from '../ui/Art'
 import Icon from '../ui/Icon'
 import PickButton from '../ui/PickButton'
-import Scene from '../scenes/Scene'
+import Story from '../ui/Story'
 import Contact from '../sections/Contact'
 import { usePlan } from '../lib/plan'
 import { reducedMotion } from '../lib/hooks'
@@ -43,7 +43,7 @@ export default function PackagePage({ pkg }) {
             <Btn to="#inside" variant="line" icon="arrow-down">What is inside</Btn>
           </Reveal>
         </div>
-        <Reveal className="phero__scene lit" delay={200} kind="fade"><Scene name={pkg.scene} label={`Example of the ${pkg.name} screens in 4TP`} /></Reveal>
+        <Reveal className="phero__film" delay={200} kind="fade"><Story slug={pkg.slug} name={pkg.name} shape="square" eager /></Reveal>
       </div></section>
 
       {pkg.slug === 'typing-center-erp' ? (

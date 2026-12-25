@@ -133,3 +133,5 @@ a:active > .go, .go:active { transform: scale(0.88); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.001s !important; transition-delay: 0s !important; }
 }
+/* Swiping a row or a table past its end must not take the visitor back a page */
+html, body { overscroll-behavior-x: none; }

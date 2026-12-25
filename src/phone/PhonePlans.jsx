@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PACKAGES } from '../data/packages'
-import { COMPARE_PLANS, EXTRAS, PLANS } from '../data/plans'
+import { EXTRAS, PLANS } from '../data/plans'
 import Art from '../ui/Art'
 import Btn from '../ui/Btn'
 import Icon from '../ui/Icon'
@@ -28,12 +28,8 @@ export default function PhonePlans() {
         <h2>What do you run?</h2>
         <BusinessRow items={ALL} slug={slug} onPick={pick} />
         <ul key={slug} className="ph__set"><PlanCard plan={PLANS.find((p) => p.slug === slug)} full /></ul>
-        {COMPARE_PLANS.includes(slug) ? (
-          <>
-            {all ? <Compare only={slug} /> : null}
-            <button type="button" className={`feats__more ${all ? 'is-open' : ''}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Close the feature list' : 'Check every feature'}<Icon name="chevron-down" size={12} /></button>
-          </>
-        ) : null}
+        {all ? <Compare mine={slug} /> : null}
+        <button type="button" className={`feats__more ${all ? 'is-open' : ''}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Close the feature list' : 'Compare every feature'}<Icon name="chevron-down" size={12} /></button>
       </section>
       <section className="ph__every is-lilac"><InAll /></section>
       <section className="morefor is-yellow">

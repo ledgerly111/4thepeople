@@ -1,0 +1,26 @@
+/* 3D films: a cover picture with the video over it, a pause button, and what runs beside them. */
+.film { position: relative; border-radius: 22px; background: var(--tone, var(--haze)); aspect-ratio: 16 / 9; }
+.film.is-square { aspect-ratio: 1; } .film.is-tilt { aspect-ratio: 1.6; }
+.film > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; user-select: none; }
+.film > video { opacity: 0; } .film.is-rolling > video { opacity: 1; }
+.film__btn { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); }
+.film__btn::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #ffffffb8; transition: background 0.2s, transform 0.4s var(--spring); } .film__btn:hover::before { background: #fff; transform: scale(1.12); } .film__btn .ic { position: relative; }
+
+/* The three steps of a film. Beside a small one, the number goes above the words. */
+.story { container-type: inline-size; }
+.story__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.story__steps button { position: relative; display: flex; align-items: flex-start; gap: 10px; width: 100%; height: 100%; min-height: 64px; padding: 13px 15px 17px 13px; border: 0; border-radius: 20px; background: #ffffff73; color: var(--soft); font-size: 14.5px; font-weight: 550; line-height: 1.3; text-align: left; overflow: hidden; transition: background 0.3s, color 0.3s, transform 0.4s var(--spring); }
+.story__steps button:hover { color: var(--ink); background: #ffffffb8; } .story__steps button:active { transform: scale(0.97); }
+.story__steps button[aria-current] { background: #fff; color: var(--ink); }
+.story__steps b { display: grid; place-items: center; width: 24px; height: 24px; flex: none; margin-top: -2px; border-radius: 50%; background: #17151f14; font-size: 12.5px; font-weight: 650; transition: background 0.3s, color 0.3s; } .story__steps [aria-current] b { background: var(--ink); color: #fff; }
+.story__steps button > i { position: absolute; left: 14px; right: 14px; bottom: 8px; height: 3px; border-radius: 3px; background: #17151f1a; overflow: hidden; } .story__steps i > i { display: block; height: 100%; border-radius: 3px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.26s linear; }
+
+/* Good morning */
+.morning { position: relative; }
+.morning__tabs { position: relative; display: flex; justify-content: space-between; gap: 4px; padding: 5px 6px 12px; overflow-x: auto; scrollbar-width: none; } .morning__tabs::-webkit-scrollbar { display: none; }
+.morning__tabs button { position: relative; flex: 1 0 auto; min-height: 44px; padding: 0 15px; border: 0; border-radius: 99px; background: #ffffff66; color: var(--soft); font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; transition: background 0.3s, color 0.3s, transform 0.4s var(--spring); } .morning__tabs button:hover { background: #fff; color: var(--ink); } .morning__tabs button:active { transform: scale(0.95); }
+.morning__tabs button span { position: relative; } .morning__tabs button > i { position: absolute; inset: 0; background: var(--deep); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; } .morning__tabs button[aria-pressed='true'] { background: var(--ink); color: #fff; } .morning__tabs button[aria-pressed='true'] > i { opacity: 1; transition: transform 0.26s linear; }
+.morning__bars { position: absolute; z-index: 1; left: 18px; right: 18px; top: 14px; display: flex; gap: 5px; } .morning__bars > i { flex: 1; height: 4px; border-radius: 4px; background: #ffffff80; overflow: hidden; } .morning__bars i > i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.26s linear; }
+.lit > .morning .film { border-radius: 21px; }
+
+@container (max-width: 520px) { .story__steps { gap: 6px; } .story__steps button { flex-direction: column; gap: 9px; min-height: 104px; padding: 11px 11px 18px; border-radius: 18px; font-size: 13.5px; } .story__steps b { margin: 0; } .story__steps button > i { left: 11px; right: 11px; } }

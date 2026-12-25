@@ -25,24 +25,24 @@ const define = (pkg) => {
 }
 
 export const PACKAGES = [
-  { slug: 'typing-center-erp', tone: 'lilac', name: 'Typing Centre', icon: 'passport', scene: 'typing', line: 'Walk-in to invoice on one screen, with government fees kept apart from yours.', top: ['Scan an ID, the form fills', 'Fee wallets for each portal', 'Status link for the customer'] },
-  { slug: 'restaurant', tone: 'orange', name: 'Restaurant & Cafeteria', short: 'Restaurant', icon: 'utensils', scene: 'restaurant', line: 'Floor, kitchen, delivery and the cash drawer on the same ticket.', top: ['Kitchen display with timers', 'Tables, takeaway, delivery', 'Recipes that use up stock'] },
-  { slug: 'retail', tone: 'mint', name: 'Retail Shop', short: 'Retail', icon: 'store', scene: 'retail', line: 'Scan, sell and close the day. The shelf count moves with the sale.', top: ['Barcode counter', 'Credit and part payment', 'End-of-day count'] },
-  { slug: 'van-sales', tone: 'sky', name: 'Van Sales', icon: 'truck', scene: 'van', line: 'Load in the morning, sell on the route, unload with the numbers settled.', top: ['My Route for the driver', 'Each van holds its own stock', 'Collections on the road'] },
-  { slug: 'mobile-shops', tone: 'pink', name: 'Mobile Shop', icon: 'mobile-screen', scene: 'mobile', line: 'Every handset known by its IMEI, from the box it came in to the day it returns.', top: ['IMEI checked at the sale', 'Warranty on the receipt', 'Colours and storage in one model'] },
-  { slug: 'construction', tone: 'yellow', name: 'Construction', icon: 'helmet-safety', scene: 'construction', line: 'Quote with a BOQ, bill in stages, and see what each job has cost so far.', top: ['BOQ quotations with revisions', 'Advance, progress, retention', 'Every bill charged to its job'] },
-  { slug: 'warehouse', tone: 'cyan', name: 'Warehouse', icon: 'warehouse', scene: 'warehouse', line: 'Know what you have, where it sits and what it is worth.', top: ['Request, send, confirm', 'Batches and expiry', 'Stock value by location'] },
-  { slug: 'books', tone: 'peach', name: 'Books', icon: 'book-open', scene: 'books', line: 'Double-entry accounts that keep themselves up to date.', top: ['Journal posts itself', 'Bank statement matching', 'P&L and balance sheet'] },
+  { slug: 'typing-center-erp', tone: 'lilac', name: 'Typing Centre', icon: 'passport', line: 'Walk-in to invoice on one screen, with government fees kept apart from yours.', top: ['Scan an ID, the form fills', 'Fee wallets for each portal', 'Status link for the customer'] },
+  { slug: 'restaurant', tone: 'orange', name: 'Restaurant & Cafeteria', short: 'Restaurant', icon: 'utensils', line: 'Floor, kitchen, delivery and the cash drawer on the same ticket.', top: ['Kitchen display with timers', 'Tables, takeaway, delivery', 'Recipes that use up stock'] },
+  { slug: 'retail', tone: 'mint', name: 'Retail Shop', short: 'Retail', icon: 'store', line: 'Scan, sell and close the day. The shelf count moves with the sale.', top: ['Barcode counter', 'Credit and part payment', 'End-of-day count'] },
+  { slug: 'van-sales', tone: 'sky', name: 'Van Sales', icon: 'truck', line: 'Load in the morning, sell on the route, unload with the numbers settled.', top: ['My Route for the driver', 'Each van holds its own stock', 'Collections on the road'] },
+  { slug: 'mobile-shops', tone: 'pink', name: 'Mobile Shop', icon: 'mobile-screen', line: 'Every handset known by its IMEI, from the box it came in to the day it returns.', top: ['IMEI checked at the sale', 'Warranty on the receipt', 'Colours and storage in one model'] },
+  { slug: 'construction', tone: 'yellow', name: 'Construction', icon: 'helmet-safety', line: 'Quote with a BOQ, bill in stages, and see what each job has cost so far.', top: ['BOQ quotations with revisions', 'Advance, progress, retention', 'Every bill charged to its job'] },
+  { slug: 'warehouse', tone: 'cyan', name: 'Warehouse', icon: 'warehouse', line: 'Know what you have, where it sits and what it is worth.', top: ['Request, send, confirm', 'Batches and expiry', 'Stock value by location'] },
+  { slug: 'books', tone: 'peach', name: 'Books', icon: 'book-open', line: 'Double-entry accounts that keep themselves up to date.', top: ['Journal posts itself', 'Bank statement matching', 'P&L and balance sheet'] },
 ].map(define)
 
 export const ADDONS = [
-  { slug: 'byte-ai', tone: 'lilac', name: 'BYTE AI', icon: 'byte', scene: 'byte', line: 'Ask about sales, stock or money in English or Arabic. It answers from your live data.' },
-  { slug: 'crm', tone: 'pink', name: 'CRM', icon: 'address-book', scene: 'crm', line: 'Leads with an owner and a next follow-up date, all the way to the quotation.' },
-  { slug: 'mcp-server', tone: 'sky', name: 'AI Connectors', icon: 'plug', scene: 'connect', line: 'Let Claude, ChatGPT and other assistants read your 4TP data and prepare work you approve.' },
+  { slug: 'byte-ai', tone: 'lilac', name: 'BYTE AI', icon: 'byte', line: 'Ask about sales, stock or money in English or Arabic. It answers from your live data.' },
+  { slug: 'crm', tone: 'pink', name: 'CRM', icon: 'address-book', line: 'Leads with an owner and a next follow-up date, all the way to the quotation.' },
+  { slug: 'mcp-server', tone: 'sky', name: 'AI Connectors', icon: 'plug', line: 'Let Claude, ChatGPT and other assistants read your 4TP data and prepare work you approve.' },
   { slug: 'e-invoicing', tone: 'yellow', to: '/e-invoicing', name: 'UAE E-invoicing', icon: 'file-signature', line: 'E-invoices for companies and government offices, sent through your accredited provider. Three plans.' },
   { slug: 'cheques', tone: 'mint', name: 'Cheques & PDC', icon: 'money-check', line: 'Chequebooks, post-dated cheques, printing and clearing, with what is due this week.' },
   { slug: 'scan-studio', tone: 'orange', name: 'Scan Studio', icon: 'file-import', line: 'Scan a supplier’s PDF quotation and turn it into a draft purchase order.' },
-  { slug: 'custom-software', tone: 'cyan', name: 'Custom Software', icon: 'code', scene: 'custom', line: 'Something no package covers? We write it for you, host it and keep it running.' },
+  { slug: 'custom-software', tone: 'cyan', name: 'Custom Software', icon: 'code', line: 'Something no package covers? We write it for you, host it and keep it running.' },
 ].map(define)
 
 export const OFFERS = [...PACKAGES, ...ADDONS]

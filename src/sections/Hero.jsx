@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Title from '../ui/Title'
 import Btn from '../ui/Btn'
 import Reveal from '../ui/Reveal'
 import Art from '../ui/Art'
-import Desk, { DESKS } from '../scenes/Desk'
+import Morning from '../ui/Morning'
 import { reducedMotion } from '../lib/hooks'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -13,19 +13,8 @@ gsap.registerPlugin(ScrollTrigger)
 const SHAPES = ['ball', 'star', 'cube', 'ring']
 
 export default function Hero() {
-  const [slug, setSlug] = useState(DESKS[0].slug)
-  const [auto, setAuto] = useState(true)
   const root = useRef(null)
   const win = useRef(null)
-  const desk = DESKS.find((d) => d.slug === slug)
-
-  useEffect(() => {
-    if (!auto || reducedMotion()) return undefined
-    const timer = setInterval(() => {
-      if (!document.hidden && window.scrollY < window.innerHeight * 0.8) setSlug((s) => DESKS[(DESKS.findIndex((d) => d.slug === s) + 1) % DESKS.length].slug)
-    }, 5200)
-    return () => clearInterval(timer)
-  }, [auto])
 
   useEffect(() => {
     if (reducedMotion()) return undefined
@@ -53,10 +42,10 @@ export default function Hero() {
       </div>
       <div className="hero__stage">
         <div ref={win} className="lit hero__win">
-          <Desk desk={desk} onPick={(s) => { setAuto(false); setSlug(s) }} />
+          <Morning shape="wide" tabs eager />
         </div>
       </div>
-      <p className="hero__fine">Screens on this site show example figures.</p>
+      <p className="hero__fine">The films and screens on this site show example figures.</p>
     </section>
   )
 }

@@ -3,6 +3,7 @@ import { PAGES } from '../data/packages'
 import Art from '../ui/Art'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
+import Story from '../ui/Story'
 import { usePlan } from '../lib/plan'
 import { reducedMotion } from '../lib/hooks'
 import { TALK } from './examples'
@@ -51,6 +52,10 @@ export default function PhoneByte() {
         {TALK.map((t, i) => i === log.at(-1) ? null : <button key={t.ask} type="button" disabled={busy} onClick={() => ask(i)}>{t.ask}<Icon name="arrow-right" size={12} /></button>)}
       </div>
       <p className="ph__fine">These answers are examples.</p>
+      <section className="pb__film is-lilac">
+        <h2>From question to order</h2>
+        <Story slug="byte-ai" name="BYTE AI" shape="square" />
+      </section>
       <section className="ph__core">
         <h2>What it can read</h2>
         <ul className="rows">{BYTE.modules.map((m) => <li key={m.name}><span className="rows__dot is-lilac"><Icon name="check" size={13} /></span><span><strong>{m.name}</strong><small>{m.copy}</small></span></li>)}</ul>

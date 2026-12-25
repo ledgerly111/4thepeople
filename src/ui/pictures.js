@@ -4,8 +4,8 @@ export const PICTURES = Object.fromEntries(Object.entries(FILES).map(([path, url
 
 // Fetches pictures a visitor is likely to open next, once the page has settled. Skipped for people
 // who asked their phone to save data.
-export function fetchLater(names) {
+export function fetchLater(urls) {
   if (navigator.connection?.saveData) return () => {}
-  const timer = setTimeout(() => names.forEach((n) => { if (PICTURES[n]) new Image().src = PICTURES[n] }), 2500)
+  const timer = setTimeout(() => urls.forEach((u) => { new Image().src = u }), 2500)
   return () => clearTimeout(timer)
 }

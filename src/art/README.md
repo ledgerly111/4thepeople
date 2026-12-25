@@ -10,5 +10,5 @@ the four `shape-` pictures are 280 x 280.
   warehouse, books, enterprise
 - E-invoicing: einvoice-base, einvoice-plus, einvoice-ultra, deadline
 - Add-ons: byte-ai, crm, mcp-server, cheques, scan-studio, custom-software
-- Elsewhere: street (phone home and the desktop form), byte-reading, price-soon, support,
+- Elsewhere: street (the request form), byte-reading, price-soon, support,
   shape-ring, shape-ball, shape-star, shape-cube

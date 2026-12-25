@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { PACKAGES } from '../data/packages'
 import { COMPARE, COMPARE_PLANS } from '../data/plans'
 import Icon from '../ui/Icon'
@@ -10,19 +10,38 @@ const Mark = ({ v }) => {
   return <span className="cmp__extra">{v === 'x' ? 'Extra' : 'Ask us'}</span>
 }
 
-// Every feature in every plan. With `only`, the column of that one business.
-export default function Compare({ only }) {
-  const shown = only ? [COMPARE_PLANS.indexOf(only)] : PLANS.map((_, i) => i)
+// Every feature in every plan. Where it is wider than the screen it scrolls sideways, the feature
+// names stay in place, and it opens on the plan of `mine`.
+export default function Compare({ mine }) {
+  const box = useRef(null)
+  const [wide, setWide] = useState(false)
+  const [moved, setMoved] = useState(false)
+  const at = COMPARE_PLANS.indexOf(mine)
+  const cls = (i) => (i === at ? `is-mine is-${PLANS[i].tone}` : undefined)
+
+  useEffect(() => {
+    const node = box.current
+    const size = new ResizeObserver(() => setWide(node.scrollWidth > node.clientWidth + 2))
+    size.observe(node)
+    return () => size.disconnect()
+  }, [])
+  useEffect(() => {
+    const node = box.current
+    const head = node.querySelectorAll('thead th')
+    if (at >= 0 && head[at + 1]) node.scrollLeft = head[at + 1].offsetLeft - head[0].offsetWidth - 6
+  }, [at])
+
   return (
     <>
-      <div className="cmp">
+      <p className={`cmp__hint ${wide ? 'is-on' : ''}`}><Icon name="arrow-right" size={12} />Swipe the table to see every plan<Icon name="arrow-right" size={12} /></p>
+      <div ref={box} className={`cmp ${moved ? 'is-moved' : ''}`} role="region" aria-label="Features in every plan" tabIndex={wide ? 0 : undefined} onScroll={(e) => setMoved(e.currentTarget.scrollLeft > 4)}>
         <table>
-          <thead className={only ? 'sr' : ''}><tr><th scope="col">Feature</th>{shown.map((i) => <th key={i} scope="col">{PLANS[i].short ?? PLANS[i].name}</th>)}</tr></thead>
+          <thead><tr><th scope="col">Feature</th>{PLANS.map((p, i) => <th key={p.slug} scope="col" className={cls(i)}>{p.short ?? p.name}</th>)}</tr></thead>
           <tbody>
-            {COMPARE.map(([group, rows]) => (
+            {COMPARE.map(([group, rows], g) => (
               <Fragment key={group}>
-                <tr className="cmp__group"><th scope="rowgroup" colSpan={shown.length + 1}>{group}</th></tr>
-                {rows.map(([name, marks]) => <tr key={name}><th scope="row">{name}</th>{shown.map((i) => <td key={i}><Mark v={marks[i]} /></td>)}</tr>)}
+                <tr className="cmp__group"><th scope="rowgroup">{group}</th>{PLANS.map((p, i) => <th key={p.slug} aria-hidden="true" className={cls(i)}>{g && wide ? p.short ?? p.name : ''}</th>)}</tr>
+                {rows.map(([name, marks]) => <tr key={name}><th scope="row">{name}</th>{PLANS.map((p, i) => <td key={p.slug} className={cls(i)}><Mark v={marks[i]} /></td>)}</tr>)}
               </Fragment>
             ))}
           </tbody>

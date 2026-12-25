@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 @import "./styles/base.css";
 @import "./styles/shell.css";
-@import "./styles/scenes.css";
+@import "./styles/film.css";
 @import "./styles/home.css";
 @import "./styles/plans.css";
 @import "./styles/package.css";

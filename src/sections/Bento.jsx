@@ -3,7 +3,7 @@ import Reveal from '../ui/Reveal'
 import Btn from '../ui/Btn'
 import Art from '../ui/Art'
 import ByteAurora from '../components/byte/ByteAurora'
-import Desk, { DESKS } from '../scenes/Desk'
+import Morning from '../ui/Morning'
 
 const FEED = [
   ['Discount 15%', 'Asked by the cashier, till 2', 'Waiting', 'warn'],
@@ -24,7 +24,7 @@ export default function Bento() {
           <Art name="byte-reading" icon="chart-column" />
         </Reveal>
         <Reveal className="bento__tilt" delay={90}>
-          <div className="lit"><div inert aria-hidden="true"><Desk desk={DESKS[1]} /></div></div>
+          <Morning shape="tilt" />
         </Reveal>
         <Reveal className="bento__feed" delay={60}>
           <h3>Approvals reach you, not the other way round</h3>

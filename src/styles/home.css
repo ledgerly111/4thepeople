@@ -4,7 +4,7 @@
 .hero__copy { position: relative; z-index: 2; text-align: center; }
 .hero__sub { max-width: 52ch; margin: 20px auto 0; color: var(--soft); font-size: 18px; text-wrap: balance; }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
-.hero__stage { position: relative; width: min(1080px, 100% - 40px); margin: 58px auto 0; }
+.hero__stage { position: relative; width: min(1080px, 100% - 40px, (100svh - 96px) * 1.777); margin: 58px auto 0; }
 .hero__win { transform-origin: 50% 0; box-shadow: 0 50px 70px -60px #2a2052; }
 .hero__fine { margin-top: 18px; text-align: center; font-size: 13px; color: var(--muted); }
 .hero__art { position: absolute; z-index: 1; width: clamp(120px, 15vw, 220px); }
@@ -25,7 +25,6 @@
 .packs__key { padding: 14px 16px 4px; color: var(--muted); font-size: 12.5px; }
 .packs__stage { padding: 20px; min-width: 0; border-radius: 30px; background: var(--tone); animation: stagein 0.55s var(--out); }
 @keyframes stagein { from { opacity: 0; transform: translateX(22px); } }
-.packs__stage .scene { --h: 396px; --wr: 22px; }
 .packs__info { display: grid; grid-template-columns: 1.05fr 150px 1fr; align-items: center; gap: 22px; padding: 22px 8px 6px; }
 .packs__info h3 { font-family: var(--display); font-size: 29px; font-weight: 600; letter-spacing: -0.025em; }
 .packs__info > div > p { margin-top: 6px; color: var(--soft); max-width: 36ch; }
@@ -66,14 +65,13 @@
 
 /* Bento */
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 44px; }
-.bento > * { position: relative; border-radius: 36px; overflow: hidden; min-height: 340px; }
+.bento > * { position: relative; border-radius: 36px; overflow: hidden; min-height: 340px; } .bento > :nth-child(-n + 2) { min-height: 430px; }
 .bento h3 { font-family: var(--display); font-size: 28px; line-height: 1.12; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
 .bento p { color: var(--soft); }
-.bento__solid { grid-column: span 4; padding: 32px; background: var(--violet); }
+.bento__solid { display: flex; flex-direction: column; grid-column: span 4; padding: 32px 32px 14px; background: var(--violet); }
 .bento__solid p { margin-top: 12px; color: var(--ink); }
-.bento__solid .art { position: absolute; right: 10px; bottom: 12px; width: 172px; }
-.bento__tilt { grid-column: span 8; background: var(--sky); }
-.bento__tilt .lit { position: absolute; left: 62px; top: 96px; width: 860px; rotate: -13deg; background: #ffffff8c; }
+.bento__solid .art { width: 172px; margin: auto -20px 0 auto; padding-top: 14px; aspect-ratio: auto; }
+.bento__tilt { grid-column: span 8; } .bento__tilt :is(.morning, .film) { height: 100%; border-radius: 36px; } .bento__tilt .film { aspect-ratio: auto; }
 .bento__feed { grid-column: span 7; padding: 32px; background: var(--orange); }
 .bento__feed h3 { position: absolute; left: 32px; bottom: 32px; max-width: 250px; z-index: 1; }
 .feed { position: absolute; right: 26px; top: 0; bottom: 0; width: 300px; overflow: hidden; }
@@ -128,8 +126,8 @@
 @media (min-width: 860px) and (max-width: 1080px) {
   .packs__panel { grid-template-columns: 220px 1fr; } .packs__info { grid-template-columns: 1fr 120px; } .packs__info .ticks { grid-column: 1 / -1; }
   .core__cards { zoom: 0.72; }
-  .feed { width: 246px; right: 18px; } .bento__feed h3 { max-width: 176px; font-size: 23px; } .bento__solid .art { width: 150px; }
+  .feed { width: 246px; right: 18px; } .bento__feed h3 { max-width: 176px; font-size: 23px; } .bento__solid { padding: 26px 24px 10px; } .bento__solid h3 { font-size: 24px; } .bento__solid .art { width: 132px; }
   .addons__row .addon:nth-child(n) { grid-column: span 6; } .addons__row .addon:nth-child(7) { grid-column: span 12; }
-  .hero__art { display: none; }
+  .hero__art { display: none; } .bento > :nth-child(-n + 2) { min-height: 356px; }
 }
 @media (min-width: 1081px) and (max-width: 1240px) { .hero__art { width: 120px; } .hero__art.is-l { top: 120px; } .hero__art.is-r { top: 330px; } .hero__art.is-shape { display: none; } .core__cards { zoom: 0.86; } }
