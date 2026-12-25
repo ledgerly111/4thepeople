@@ -59,7 +59,7 @@ Live: https://ledgerly111.github.io/4thepeople/
 Byte answers visitors on every page: what 4TP does, which package fits and what it costs.
 
 - `src/byte/` is the chat. `host.jsx` has the button and `openByte('a question')`; `ByteChat.jsx` is the
-  window, fetched when it is first opened; `useByte.js` talks to the backend and keeps the chat in the
+  window, fetched once the page has settled; `useByte.js` talks to the backend and keeps the chat in the
   visitor's own browser tab.
 - `supabase/functions/website-byte/` is the backend, an Edge Function. `knowledge.js` writes Byte's
   instructions and its look-ups from `src/data/`, and works out prices with `src/lib/quote.js`, so Byte
