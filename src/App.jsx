@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PAGES, SCREENS } from './data/packages'
 import { PlanProvider } from './lib/plan'
 import { reducedMotion, useIsPhone } from './lib/hooks'
@@ -11,12 +11,14 @@ import Features from './sections/Features'
 import Contact from './sections/Contact'
 import EinvoicePage from './pages/EinvoicePage'
 
-// The phone and the desktop have different home, plans, package and BYTE pages. Each visitor loads one set.
+// The phone and the desktop have different home, products, pricing, package and BYTE pages. Each visitor
+// loads one set.
 const from = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })))
 const phoneSet = () => import('./phone')
 const deskSet = () => import('./pages')
-const Phone = { Home: from(phoneSet, 'Home'), Plans: from(phoneSet, 'Plans'), Byte: from(phoneSet, 'Byte'), Package: from(phoneSet, 'Package') }
-const Desk = { Home: from(deskSet, 'Home'), Plans: from(deskSet, 'Plans'), Package: from(deskSet, 'Package') }
+const Phone = { Home: from(phoneSet, 'Home'), Products: from(phoneSet, 'Products'), Pricing: from(phoneSet, 'Pricing'), Byte: from(phoneSet, 'Byte'), Package: from(phoneSet, 'Package') }
+const Desk = { Home: from(deskSet, 'Home'), Products: from(deskSet, 'Products'), Pricing: from(deskSet, 'Pricing'), Package: from(deskSet, 'Package') }
+const KnowPrices = lazy(() => import('./pages/KnowPrices'))
 
 // A new page starts at the top; a #section link scrolls to its section, also from another page.
 function ScrollKeeper() {
@@ -36,7 +38,7 @@ function ScrollKeeper() {
   }, [pathname, hash, key])
   useEffect(() => {
     const page = [...PAGES, ...SCREENS].find((p) => `/${p.slug}` === pathname)
-    document.title = page ? `${page.name} · 4TP` : '4TP · Business software packages, UAE'
+    document.title = page ? `${page.name} · 4TP` : '4TP · Software, websites and marketing in Dubai'
   }, [pathname])
   return null
 }
@@ -45,7 +47,7 @@ function Site() {
   const [menu, setMenu] = useState(false)
   const phone = useIsPhone()
   const { pathname } = useLocation()
-  const { Home, Plans, Package } = phone ? Phone : Desk
+  const { Home, Products, Pricing, Package } = phone ? Phone : Desk
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
@@ -57,7 +59,10 @@ function Site() {
           <Suspense fallback={<div className="waiting" />}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/plans" element={<Plans />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/plans" element={<Navigate to="/pricing" replace />} />
+              <Route path="/know-your-prices" element={<KnowPrices />} />
               <Route path="/e-invoicing" element={<EinvoicePage />} />
               <Route path="/features" element={<div className="alone"><Features as="h1" /></div>} />
               <Route path="/contact" element={<div className="alone"><Contact as="h1" /></div>} />

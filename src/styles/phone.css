@@ -16,15 +16,14 @@
 
 .ph__hero { position: relative; padding: 24px 20px 14px; border-radius: 36px; background: var(--violet); }
 .ph__hero h1 { max-width: 8.6em; font-family: var(--display); font-size: clamp(38px, 11.4vw, 48px); line-height: 0.98; font-weight: 600; letter-spacing: -0.042em; }
-.ph__hero > p { max-width: 30ch; margin-top: 12px; font-size: 16px; line-height: 1.4; font-weight: 500; }
-.ph__head { padding: 24px 20px 22px; border-radius: 36px; background: var(--haze); } .ph__head { position: relative; } .ph__head .art { position: absolute; right: 14px; top: 14px; width: 112px; } .ph__head h1 { max-width: 4.6em; font-family: var(--display); font-size: clamp(40px, 12vw, 50px); line-height: 1; font-weight: 600; letter-spacing: -0.042em; } .ph__head p { max-width: 34ch; margin-top: 10px; color: var(--soft); line-height: 1.42; }
+.ph__hero > .btn { margin-top: 18px; } .ph__hero > .tog { margin-bottom: 0; } .ph__hero > p { max-width: 30ch; margin-top: 12px; font-size: 16px; line-height: 1.4; font-weight: 500; }
+.ph__head { padding: 24px 20px 22px; border-radius: 36px; background: var(--haze); } .ph__head { position: relative; } .ph__head .art { position: absolute; right: 10px; top: 8px; width: 104px; } .ph__head:has(.ph__two) .art { top: -4px; width: 92px; } .ph__head h1 { max-width: 4.6em; font-family: var(--display); font-size: clamp(40px, 12vw, 50px); line-height: 1; font-weight: 600; letter-spacing: -0.042em; } .ph__head p { max-width: 34ch; margin-top: 10px; color: var(--soft); line-height: 1.42; }
 .ph__plan .plan { animation: risein 0.45s var(--out); } .ph__plan .plan .art { animation: artin 0.6s var(--spring); } .ph__every { margin-top: -16px; padding: 20px; border-radius: 34px; background: var(--tone); } .ph__every .inall { margin-top: 0; }
 :is(.ph__pick, .ph__plan) .chips { margin-block: 14px 12px; }
 @keyframes artin { from { transform: scale(0.72) rotate(-10deg); } }
 .ph__card { position: relative; padding: 7px 7px 0; border-radius: 34px; background: var(--tone); animation: risein 0.45s var(--out); } .ph__card .film { border-radius: 28px; }
 .ph__card a { display: block; padding: 16px 70px 18px 14px; } .ph__card a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; } .ph__card strong { display: block; font-family: var(--display); font-size: 27px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; } .ph__card span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; } .ph__card small { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; }
 .ph__card .go { position: absolute; right: 16px; bottom: 16px; } .ph__card .film__btn { z-index: 1; }
-.ph__hero .morning { margin: 18px -13px 14px; } .ph__hero .film { border-radius: 26px; }
 .ph__add { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 4px; } .ph__add small { color: var(--muted); font-size: 13px; }
 
 .ph__einv { position: relative; display: block; min-height: 192px; padding: 22px 20px; border-radius: 34px; background: var(--tone); overflow: hidden; } .ph__einv h2 { max-width: 7.6em; font-size: 26px; } .ph__einv p { max-width: 17ch; margin-top: 10px; font-size: 15px; line-height: 1.4; } .ph__einv .art { position: absolute; right: 8px; top: 8px; width: 118px; } .ph__einv :is(h2, p) { position: relative; z-index: 1; } .ph__einv .go { position: absolute; right: 16px; bottom: 16px; }
@@ -44,8 +43,7 @@
 .pp { padding-top: 68px; background: var(--tone); } .pp .film { border-radius: 0; } .pp .story__steps { padding: 10px 16px 0; } .pp .story__steps button { background: #ffffff8c; }
 .pp__sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 38px; margin-top: 16px; padding: 14px 16px 44px; border-radius: 40px 40px 0 0; background: var(--bg); animation: sheet 0.5s var(--out); } @keyframes sheet { from { transform: translateY(60px); } }
 .pp__grab { width: 44px; height: 5px; margin: auto; border-radius: 5px; background: var(--rule); } .pp__name { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -18px 0 -26px; } .pp__name .art { width: 104px; flex: none; margin: -8px -4px -8px 0; } .pp__name h1 { font-family: var(--display); font-size: clamp(36px, 10.6vw, 46px); line-height: 1; font-weight: 600; letter-spacing: -0.04em; } .pp__intro { color: var(--soft); font-size: 16.5px; line-height: 1.48; }
-.pp .pills { margin-top: -20px; } .pp .pills li { min-height: 36px; background: var(--tone); } .pp .pills + .btn, .pp__intro + .btn { margin-top: -18px; }
-.pp__price { margin-top: -28px; text-align: center; color: var(--muted); font-size: 14px; }
+.pp__intro + .btn { margin-top: -18px; }
 .pp__tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; } .pp__tags li { padding: 9px 15px; border-radius: 99px; background: var(--paper); font-size: 14px; font-weight: 550; }
 .pp__day .swipe { margin-top: 16px; } .pp__day li { width: min(276px, 76vw); padding: 20px; border-radius: 32px; background: var(--paper); } .pp__day li b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--tone); font-weight: 650; } .pp__day h3 { margin-top: 14px; font-family: var(--display); font-size: 21px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; } .pp__day p { margin-top: 7px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
 .pp .rows { margin-top: 12px; padding: 6px 18px; border-radius: 32px; background: var(--paper); } .pp .feats__more { margin-top: 14px; }
@@ -76,7 +74,7 @@
 /* Small tablets use the phone site with two columns. */
 @media (min-width: 600px) and (max-width: 859px) {
   .ph, .pp__sheet { padding-inline: 28px; } .ph .chips--row, .ph .swipe, .pp .swipe { margin-inline: -28px; padding-inline: 28px; scroll-padding-inline: 28px; }
-  .ph__hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 20px; padding: 30px; } .ph__hero h1 { font-size: 46px; text-wrap: balance; } .ph__hero > p { align-self: start; } .ph__hero .morning { grid-area: 1 / 2 / 4 / 3; margin: 0; } .ph__hero .btn { margin-top: 18px; }
+  .ph__hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 20px; padding: 30px; } .ph__hero h1 { font-size: 46px; text-wrap: balance; } .ph__hero > p { align-self: start; } .ph__hero .tog { grid-area: 1 / 2 / 4 / 3; margin: 0; } .ph__hero .btn { margin-top: 18px; }
   .ph__card { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: end; padding-bottom: 7px; } .ph__core .rows { padding-inline: 24px; }
   .pagehead, .contact { margin-inline: 28px; } .einvoice.wrap { padding-inline: 28px; } .alone > .wrap { padding-inline: 28px; }
   .pp .film { width: min(560px, 100% - 56px); margin: auto; border-radius: 32px; } .pp .story__steps { padding-inline: 28px; } .pp__name .art { width: 132px; }

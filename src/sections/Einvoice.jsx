@@ -1,32 +1,33 @@
-import { COUNTS, DEADLINE_SOURCE, DEADLINE_WHO, DEADLINES, EINVOICE, FAIR_USE, NEVER_COUNTS, PRICE_SOON } from '../data/plans'
+import { COUNTS, DEADLINE_SOURCE, DEADLINE_WHO, DEADLINES, EINVOICE, FAIR_USE, NEVER_COUNTS } from '../data/plans'
+import { BRANCH_MORE, EINVOICE_MORE, EINVOICE_PRICE, digits, withVat } from '../data/prices'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
 import Art from '../ui/Art'
+import Money, { Words } from '../ui/Money'
 import { usePlan } from '../lib/plan'
-import { useContactLink, useSettled } from '../lib/hooks'
+import { useSettled } from '../lib/hooks'
 
 export function EinvoicePlans() {
-  const { setEinvoice } = usePlan()
-  const contact = useContactLink()
+  const { setQuote } = usePlan()
   return (
     <>
       <ul className="einv__grid">
         {EINVOICE.map((e) => (
           <li key={e.id} className={`einv is-${e.tone}`}>
             <Art name={e.art} icon="file-signature" />
-            <h3>E-invoice {e.id}{e.tag ? <em>{e.tag}</em> : null}</h3>
+            <h3>E-invoice {e.id}</h3>
             <p className="einv__big">{e.big}</p>
             <p className="einv__unit">{e.unit}</p>
             <p className="einv__for">{e.for}</p>
             <ul>{e.points.map((p) => <li key={p}><Icon name="check" size={11} />{p}</li>)}</ul>
             <div className="plan__foot">
-              <p className="plan__price">{e.id === 'Base' ? 'No extra charge' : PRICE_SOON}<small>{e.id === 'Base' ? 'Part of your plan' : 'Monthly, change any time'}</small></p>
-              <Btn to={contact} variant="mini" onClick={() => setEinvoice(e.id)} aria-label={`Ask for E-invoice ${e.id}`}>Ask</Btn>
+              <p className="einv__price"><Money v={EINVOICE_PRICE[e.id]} /><small>a month, {digits(withVat(EINVOICE_PRICE[e.id]))} with VAT</small></p>
+              <Btn to="/know-your-prices" variant="mini" onClick={() => setQuote({ einvoice: e.id })} aria-label={`Add E-invoice ${e.id} to my price`}>Add</Btn>
             </div>
           </li>
         ))}
       </ul>
-      <p className="fair">{FAIR_USE}</p>
+      <p className="fair">{FAIR_USE} On Light and Plus, each e-invoice above the limit is <Money v={EINVOICE_MORE} />. On Plus, each unlimited branch after the first is <Money v={BRANCH_MORE} /> a month.</p>
     </>
   )
 }
@@ -45,7 +46,7 @@ export function Trip() {
 export function Deadline() {
   return (
     <section className="dates is-yellow">
-      <div><h2>The date is set</h2><p>{DEADLINE_WHO} <a href={DEADLINE_SOURCE} target="_blank" rel="noreferrer">Federal Tax Authority</a></p></div>
+      <div><h2>The date is set</h2><p><Words>{DEADLINE_WHO}</Words> <a href={DEADLINE_SOURCE} target="_blank" rel="noreferrer">Federal Tax Authority</a></p></div>
       {DEADLINES.map((d) => <div key={d.date} className="dates__day"><strong>{d.date}</strong><p>{d.copy}</p></div>)}
       <Art name="deadline" icon="clock" />
     </section>

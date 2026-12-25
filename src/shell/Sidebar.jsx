@@ -9,12 +9,13 @@ import { reducedMotion } from '../lib/hooks'
 import { usePlan } from '../lib/plan'
 
 const SECTIONS = [
-  { key: 'packages', title: 'Packages', items: PACKAGES.map((p) => ({ to: p.to, icon: p.icon, tone: p.tone, label: p.name })) },
+  { key: 'packages', title: 'Business software', items: PACKAGES.map((p) => ({ to: p.to, icon: p.icon, tone: p.tone, label: p.name })) },
+  { key: 'services', title: 'Websites and marketing', items: [{ to: '/products#websites', icon: 'globe', tone: 'sky', label: 'Websites' }, { to: '/products#marketing', icon: 'bullhorn', tone: 'pink', label: 'Digital marketing' }] },
   { key: 'addons', title: 'Add-ons', items: ADDONS.filter((a) => a.to).map((a) => ({ to: a.to, icon: a.icon, tone: a.tone, label: a.name })) },
-  { key: 'site', title: 'This site', items: [{ to: '/', icon: 'house', label: 'Home' }, { to: '/plans', icon: 'layer-group', label: 'Plans' }, { to: '/features', icon: 'list-check', label: 'All the features' }, { to: '/contact', icon: 'envelope', label: 'Contact' }] },
+  { key: 'site', title: '4TP', items: [{ to: '/', icon: 'house', label: 'Home' }, { to: '/#about', icon: 'users', label: 'About us' }, { to: '/products', icon: 'layer-group', label: 'All products' }, { to: '/pricing', icon: 'dirham', label: 'Pricing' }, { to: '/features', icon: 'list-check', label: 'All the features' }, { to: '/contact', icon: 'envelope', label: 'Contact' }] },
 ]
 
-// The home page opens on the packages: that is what people come to the menu for.
+// It opens on the software: that is what most people come to the menu for.
 const sectionOf = (path) => SECTIONS.find((s) => s.key !== 'site' && s.items.some((i) => i.to === path))?.key ?? 'packages'
 
 // The app's own sidebar, brought to the site. The logo and the menu button live above it: opening
@@ -109,7 +110,7 @@ export default function Sidebar({ open, setOpen }) {
         </button>
       </div>
       <nav ref={panel} id="sidebar" className="sb" aria-label="Site" inert={!open} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
-        <Link data-row to="/plans" onClick={close} className="sb__row sb__quick"><span>See the plans</span><i className="go"><Icon name="arrow-right" size={13} /></i></Link>
+        <Link data-row to="/know-your-prices" onClick={close} className="sb__row sb__quick"><Icon name="dirham" size={18} /><span>Know your prices</span><i className="go"><Icon name="arrow-right" size={13} /></i></Link>
         <div className="sb__groups">
           {SECTIONS.map((s) => {
             const isOpen = section === s.key

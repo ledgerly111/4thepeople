@@ -8,6 +8,7 @@ import Story from '../ui/Story'
 import { loadFilm } from '../ui/films'
 import PickButton from '../ui/PickButton'
 import Art from '../ui/Art'
+import { Rate } from './Plans'
 
 // Desktop: the packages sit in a rail like the app's sidebar, and the picked one plays beside it.
 export default function Packages() {
@@ -27,7 +28,7 @@ export default function Packages() {
 
   return (
     <section id="packages" className="wrap packs">
-      <Title lines={['Our services,', 'packed by business']} className="is-center" />
+      <Title lines={['Business software,', 'packed by business']} className="is-center" />
       <Reveal as="p" className="lede is-center">Pick the package that looks like your day. Each one is complete: the screens your staff use, the stock behind them and the books at the end.</Reveal>
       <Reveal className="packs__panel" kind="fade">
         <div className="packs__rail" role="tablist" aria-label="Packages" aria-orientation="vertical" onKeyDown={onKey}>
@@ -45,6 +46,7 @@ export default function Packages() {
             <div>
               <h3>{pkg.name}</h3>
               <p>{pkg.line}</p>
+              <Rate slug={pkg.slug} />
               <div className="packs__cta">
                 <Btn to={`/${pkg.slug}`} >Open the package</Btn>
                 <PickButton slug={pkg.slug} />

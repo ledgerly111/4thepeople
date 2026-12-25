@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { PACKAGES, TYPING_SERVICES } from '../data/packages'
+import { SOFTWARE } from '../data/prices'
+import { Rate } from '../sections/Plans'
 import Title from '../ui/Title'
 import Reveal from '../ui/Reveal'
 import Btn from '../ui/Btn'
@@ -18,7 +20,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function PackagePage({ pkg }) {
   const line = useRef(null)
-  const { add } = usePlan()
+  const { add, setBusiness } = usePlan()
+  const priced = Boolean(SOFTWARE[pkg.slug])
   const isCustom = pkg.slug === 'custom-software'
   const others = PACKAGES.filter((p) => p.slug !== pkg.slug)
 
@@ -38,8 +41,9 @@ export default function PackagePage({ pkg }) {
           <div className="phero__art"><Art name={pkg.slug} icon={pkg.icon} eager /></div>
           <Title as="h1" lines={[pkg.name]} className="title--xl" />
           <Reveal as="p" className="hero__sub" delay={250}>{pkg.intro}</Reveal>
+          {priced ? <Reveal className="phero__rate" delay={310}><Rate slug={pkg.slug} /><p>A month, before 5% VAT</p></Reveal> : null}
           <Reveal className="hero__cta" delay={360}>
-            <Btn to="#contact" onClick={() => add(pkg.slug)}>{isCustom ? 'Start a brief' : 'Request this package'}</Btn>
+            {priced ? <Btn to="/know-your-prices" icon="dirham" onClick={() => setBusiness(pkg.slug)}>Work out my price</Btn> : <Btn to="#contact" onClick={() => add(pkg.slug)}>{isCustom ? 'Start a brief' : 'Request this package'}</Btn>}
             <Btn to="#inside" variant="line" icon="arrow-down">What is inside</Btn>
           </Reveal>
         </div>

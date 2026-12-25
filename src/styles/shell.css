@@ -1,31 +1,47 @@
-/* Top bar */
-.top { --bar: min(1160px, 100vw - 32px); position: fixed; z-index: 50; top: 14px; left: 50%; width: var(--bar); height: 62px; translate: -50% 0; display: flex; align-items: center; justify-content: flex-end; gap: 22px; padding: 0 8px 0 200px; border-radius: 999px; background: var(--paper); box-shadow: 0 1px 0 var(--line), 0 14px 30px -24px #2a2052; transition: opacity 0.3s; }
-.top nav { display: flex; gap: 2px; margin-right: auto; }
-.top nav a { padding: 10px 14px; border-radius: 999px; font-size: 14.5px; font-weight: 550; color: var(--soft); transition: background 0.2s, color 0.2s; }
-.top nav a:hover { background: var(--raised); color: var(--ink); }
-.top nav a[aria-current='page'] { background: var(--hi-soft); color: var(--ink); }
-.top__cta { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 600; transition: transform 0.4s var(--spring); }
-.top__cta:hover { transform: scale(1.03); } .top__cta:active { transform: scale(0.95); }
-.top__cta b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: 12.5px; animation: pop 0.5s var(--spring); }
+/* Top bar: a violet band across the page with rounded lower corners. */
+.top { position: fixed; z-index: 50; inset: 0 0 auto; height: var(--barh); display: flex; align-items: center; gap: 18px; padding: 0 max(24px, (100vw - 1200px) / 2) 0 calc(max(24px, (100vw - 1200px) / 2) + 176px); border-radius: 0 0 28px 28px; background: var(--bar); color: #fff; transition: opacity 0.3s; }
+.top > nav { display: flex; align-items: center; gap: 4px; margin-right: auto; }
+.top > nav > a, .top__drop > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 14px; font-size: 15px; font-weight: 550; color: #e6defb; transition: background 0.2s, color 0.2s; }
+.top > nav > a:hover, .top__drop:is(:hover, .is-open) { background: var(--bar-up); color: #fff; }
+.top > nav > a[aria-current='page'], .top__drop > a[aria-current='page'] { background: #fff; color: var(--bar); }
+.top > nav b { display: inline-grid; place-items: center; min-width: 21px; height: 21px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: 12px; animation: pop 0.5s var(--spring); }
+.top__cta { display: inline-flex; align-items: center; gap: 11px; height: 48px; padding: 0 22px 0 7px; border-radius: 16px; background: var(--yellow); color: var(--ink); font-size: 15px; font-weight: 650; white-space: nowrap; transition: transform 0.4s var(--spring); }
+.top__cta i { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; background: var(--ink); color: #fff; transition: transform 0.5s var(--spring); }
+.top__cta:hover { transform: translateY(-2px); } .top__cta:hover i { transform: rotate(-10deg) scale(1.08); } .top__cta:active { transform: scale(0.96); }
 .top__find { display: none; }
+:is(.top, .tabs) :focus-visible { outline-color: #fff; }
 @keyframes pop { from { scale: 0.2; } }
 
+/* Products, opened under the bar */
+.top__drop { position: relative; display: flex; align-items: center; border-radius: 14px; transition: background 0.2s; } .top__drop > a { padding-right: 6px; } .top__drop:is(:hover, .is-open) > a:not([aria-current]) { color: #fff; }
+.top__drop > button { display: grid; place-items: center; width: 34px; height: 44px; margin-right: 2px; border: 0; background: none; color: #e6defb; } .top__drop > button .ic { transition: transform 0.35s var(--out); } .top__drop.is-open > button .ic { transform: rotate(180deg); }
+.mega { position: absolute; left: -60px; top: calc(100% + 24px); display: grid; grid-template-columns: 1fr 268px; width: min(860px, 100vw - 220px); padding: 10px; border-radius: 30px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 60px -30px #2a2052a6; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 0.18s, transform 0.4s var(--out), visibility 0s 0.2s; }
+.mega::before { content: ''; position: absolute; inset: -26px 0 auto; height: 26px; }
+.top__drop.is-open .mega { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.mega h2 { padding: 12px 14px 8px; color: var(--muted); font-size: 13.5px; font-weight: 600; } .mega__soft > div { display: grid; grid-template-columns: 1fr 1fr; }
+.mega a { display: flex; align-items: center; gap: 13px; min-height: 62px; padding: 8px 14px; border-radius: 20px; transition: background 0.15s; } .mega a:hover { background: var(--tile); } .mega a[aria-current] { background: var(--raised); }
+.mega .sb__dot { width: 42px; height: 42px; border-radius: 14px; } .mega a:hover .sb__dot { transform: scale(1.08) rotate(-7deg); }
+.mega strong { display: block; font-size: 15px; font-weight: 620; line-height: 1.3; } .mega small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.mega__more { padding: 0 8px 8px; margin-left: 8px; border-radius: 22px; background: var(--haze); } .mega__more a:hover { background: #ffffffa6; } .mega__more h2 { color: var(--soft); padding-left: 14px; }
+.mega .mega__all { justify-content: space-between; min-height: 48px; margin-top: 8px; padding: 0 18px; border-radius: 16px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; } .mega .mega__all:hover { background: var(--bar); }
+
 /* Logo + menu button: above the sidebar, so opening can carry them across. */
-.brandbar { --bx: calc((100vw - min(1160px, 100vw - 32px)) / 2 + 24px); position: fixed; z-index: 70; top: 14px; left: 0; height: 62px; display: flex; align-items: center; gap: 16px; transform: translateX(var(--bx)); transition: transform 0.62s var(--out); pointer-events: none; }
+.brandbar { --bx: max(24px, (100vw - 1200px) / 2); position: fixed; z-index: 70; top: 0; left: 0; height: var(--barh); display: flex; align-items: center; gap: 16px; transform: translateX(var(--bx)); transition: transform 0.62s var(--out); pointer-events: none; }
 .brandbar > * { pointer-events: auto; }
 .brandbar.is-open { transform: translateX(28px); }
-.brandbar__logo { width: 84px; padding: 8px 0; }
+.brandbar__logo { width: 84px; padding: 8px 0; } .brandbar :is(.logo__four, .logo__tp) { fill: #fff; transition: fill 0.4s; } .brandbar.is-open :is(.logo__four, .logo__tp) { fill: var(--ink); }
 .brandbar__logo:hover .logo__dot { animation: hop 0.7s var(--spring); transform-box: fill-box; }
 @keyframes hop { 35% { transform: translateY(-60%); } }
-.burger { position: relative; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--raised); transition: transform 0.62s var(--out), background 0.2s; }
-.burger:hover { background: var(--hi-soft); }
-.burger i, .burger b { position: absolute; left: 14px; height: 2.4px; border-radius: 3px; background: var(--ink); transition: transform 0.5s var(--out), background 0.3s; transform-origin: 0 50%; }
+.burger { position: relative; width: 46px; height: 46px; border: 0; border-radius: 16px; background: var(--bar-up); transition: transform 0.62s var(--out), background 0.2s; }
+.burger:hover { background: #7a5bd0; } .brandbar.is-open .burger { background: var(--raised); }
+.burger i, .burger b { position: absolute; left: 14px; height: 2.4px; border-radius: 3px; background: #fff; transition: transform 0.5s var(--out), background 0.3s; transform-origin: 0 50%; }
 .burger i:nth-child(1) { top: 17px; width: 18px; transform-origin: 50% 50%; }
 .burger i:nth-child(2) { top: 26px; width: 18px; transform: scaleX(0.5); }
 /* The logo's own dot finishes the short line, and flies off when the lines cross. */
 .burger b { top: 24px; left: 26px; width: 6.5px; height: 6.5px; border-radius: 50%; background: #ff751f; }
 .burger:hover b { transform: translateX(1.5px) scale(1.15); }
 .brandbar.is-open .burger { transform: translateX(calc(var(--sbw) - 188px)); }
+.brandbar.is-open .burger i { background: var(--ink); }
 .brandbar.is-open .burger i:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
 .brandbar.is-open .burger i:nth-child(2) { transform-origin: 50% 50%; transform: translateY(-4.5px) rotate(-45deg); }
 .brandbar.is-open .burger b { transform: translate(-54px, -10px) scale(0); }
@@ -42,9 +58,9 @@
 .sb__row:active { transform: scale(0.97); }
 .sb__row.is-here { background: var(--raised); font-weight: 650; }
 .sb__row em { margin-left: auto; padding: 3px 10px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 12px; font-style: normal; font-weight: 600; }
-.sb__quick { justify-content: space-between; min-height: 54px; margin-bottom: 10px; padding: 0 8px 0 18px; border-radius: 99px; background: var(--violet); font-weight: 650; }
-.sb__quick:hover { background: var(--lilac); }
-.sb__quick .go { width: 38px; height: 38px; background: var(--ink); color: #fff; }
+.sb__quick { gap: 12px; min-height: 56px; margin-bottom: 10px; padding: 0 9px 0 18px; border-radius: 20px; background: var(--yellow); font-weight: 650; }
+.sb__quick:hover { background: #ffd873; }
+.sb__quick .go { width: 38px; height: 38px; margin-left: auto; border-radius: 13px; background: var(--ink); color: #fff; }
 .sb__groups { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-top: 4px; scrollbar-width: none; }
 .sb__group > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; }
 .sb__group > button:hover, .sb__group.is-open > button { color: var(--ink); }
@@ -71,28 +87,29 @@
 .foot nav a:hover { color: var(--ink); translate: 4px 0; }
 .foot__legal { width: min(1160px, 100%); margin: 40px auto 0; color: var(--muted); font-size: 13px; }
 
-/* Phone: five screens on a floating black bar. The white pill slides to the one you are on. */
-.tabs { position: fixed; z-index: 45; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); width: min(420px, 100vw - 24px); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 999px; background: var(--ink); color: #cfcad9; transform: translateX(-50%); transition: transform 0.5s var(--out); }
+/* Phone: five screens on a floating violet bar. The white pill slides to the one you are on. */
+.tabs { position: fixed; z-index: 45; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); width: min(420px, 100vw - 24px); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 26px; background: var(--bar); color: #ded4f9; transform: translateX(-50%); transition: transform 0.5s var(--out); }
 .sb-open .tabs { transform: translate(-50%, 180%); }
-.tabs__on { position: absolute; left: 6px; top: 6px; bottom: 6px; width: calc((100% - 12px) / 5); border-radius: 999px; background: #fff; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.55s var(--out), opacity 0.2s; }
+.tabs__on { position: absolute; left: 6px; top: 6px; bottom: 6px; width: calc((100% - 12px) / 5); border-radius: 21px; background: #fff; transform: translateX(calc(var(--at) * 100%)); transition: transform 0.55s var(--out), opacity 0.2s; }
 .tabs a { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; height: 54px; font-size: 11px; font-weight: 600; letter-spacing: -0.01em; transition: color 0.25s; }
 .tabs a > .ic, .tabs a > .byte-aurora { height: 19px; transition: transform 0.45s var(--spring); }
 .tabs a:active > :first-child { transform: scale(0.8); }
-.tabs a[aria-current='page'] { color: var(--ink); }
-.tabs a[aria-current='page'] > :first-child { transform: translateY(-1px) scale(1.08); }
+.tabs a[aria-current] { color: var(--bar); }
+.tabs a[aria-current] > :first-child { transform: translateY(-1px) scale(1.08); }
 .tabs em { position: absolute; top: 3px; right: 14px; display: grid; place-items: center; min-width: 19px; height: 19px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: 11px; font-style: normal; animation: pop 0.5s var(--spring); }
 
 @media (min-width: 860px) and (max-width: 1080px) {
-  .top nav a { padding: 10px 9px; font-size: 14px; }
+  .top { gap: 8px; padding-left: 190px; } .top > nav { gap: 0; } .top > nav > a { padding: 0 11px; font-size: 14.5px; } .top__drop > a { padding: 0 2px 0 11px; font-size: 14.5px; } .top__cta { padding-right: 15px; font-size: 14.5px; } .mega { left: -120px; }
 }
 @media (max-width: 859px) {
-  .top { top: 0; width: 100%; height: 68px; padding: 0; border-radius: 0; background: var(--bg); box-shadow: none; }
-  .top nav, .top__cta { display: none; }
-  .top__find { position: absolute; right: 72px; top: 11px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--rule); }
-  .brandbar { --bx: 18px; top: 3px; right: 0; width: auto; }
+  :root { --barh: 64px; }
+  .top { padding: 0; border-radius: 0 0 24px 24px; }
+  .top > nav, .top__cta { display: none; }
+  .top__find { position: absolute; right: 72px; top: 9px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px; color: #fff; }
+  .brandbar { --bx: 18px; right: 0; width: auto; }
   .brandbar.is-open { transform: translateX(18px); }
   .brandbar__logo { width: 78px; }
-  .burger { transform: translateX(calc(100vw - 176px)); background: var(--paper); }
-  .brandbar.is-open .burger { transform: translateX(calc(var(--sbw) - 174px)); background: var(--raised); }
+  .burger { transform: translateX(calc(100vw - 176px)); }
+  .brandbar.is-open .burger { transform: translateX(calc(var(--sbw) - 174px)); }
   .sb { padding-top: 78px; }
 }

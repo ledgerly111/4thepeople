@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PACKAGES, TYPING_SERVICES } from '../data/packages'
-import { PLANS, PRICE_SOON } from '../data/plans'
+import { SOFTWARE } from '../data/prices'
+import { Rate } from '../sections/Plans'
 import Art from '../ui/Art'
 import Btn from '../ui/Btn'
 import Icon from '../ui/Icon'
@@ -13,8 +14,8 @@ const FIRST = 6
 // The film of the business on top, with the details on a white sheet under it.
 export default function PhonePackage({ pkg }) {
   const [all, setAll] = useState(false)
-  const { add } = usePlan()
-  const plan = PLANS.find((p) => p.slug === pkg.slug)
+  const { add, setBusiness } = usePlan()
+  const priced = Boolean(SOFTWARE[pkg.slug])
   const custom = pkg.slug === 'custom-software'
   const tools = all ? pkg.modules : pkg.modules.slice(0, FIRST)
   return (
@@ -24,9 +25,9 @@ export default function PhonePackage({ pkg }) {
         <span className="pp__grab" aria-hidden="true" />
         <header className="pp__name"><h1>{pkg.name}</h1><Art name={pkg.slug} icon={pkg.icon} eager /></header>
         <p className="pp__intro">{pkg.intro}</p>
-        {plan ? <ul className="pills">{(plan.has ?? plan.sizes.map((s) => s.id)).map((h) => <li key={h}>{h}</li>)}</ul> : null}
-        <Btn to="/contact" className="btn--wide" onClick={() => add(pkg.slug)}>{custom ? 'Start a brief' : plan ? 'Ask for this plan' : 'Ask for it'}</Btn>
-        {plan ? <p className="pp__price">{PRICE_SOON}. Monthly, per company.</p> : null}
+        {priced ? (
+          <div className="pp__cost"><Rate slug={pkg.slug} /><p>A month, before 5% VAT</p><Btn to="/know-your-prices" icon="dirham" className="btn--wide" onClick={() => setBusiness(pkg.slug)}>Work out my price</Btn></div>
+        ) : <Btn to="/contact" className="btn--wide" onClick={() => add(pkg.slug)}>{custom ? 'Start a brief' : 'Ask for it'}</Btn>}
 
         {pkg.slug === 'typing-center-erp' ? (
           <section><h2>Services your counter can run</h2><ul className="pp__tags">{TYPING_SERVICES.map((s) => <li key={s}>{s}</li>)}</ul></section>

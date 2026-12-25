@@ -2,6 +2,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { DIRHAM } from '../src/ui/dirham.js'
 
 export { THREE, mergeGeometries }
 export const { PI, sin, cos, abs, min, max, floor, sqrt, pow, exp } = Math
@@ -99,9 +100,16 @@ export function decal(w, h, px, draw, self = 0.3) {
   return m
 }
 export const font = (size, weight = 600, face = 'Inter') => `${weight} ${size}px ${face}`
+const SIGN = new Path2D(DIRHAM)
 export function text(g, s, x, y, size, { weight = 600, color = C.ink, align = 'left', face = 'Inter', track = 0 } = {}) {
   g.font = font(size, weight, face); g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = `${track * size}px`
-  g.fillText(s, x, y)
+  if (!s.startsWith('AED ')) return g.fillText(s, x, y)
+  // An amount: the dirham symbol, as tall as the digits, then the number.
+  const rest = s.slice(4), at = g.measureText('0'), h = at.actualBoundingBoxAscent + at.actualBoundingBoxDescent
+  const w = (h * 1000) / 870, gap = size * 0.16, all = w + gap + g.measureText(rest).width
+  const left = x - (align === 'right' ? all : align === 'center' ? all / 2 : 0)
+  g.save(); g.translate(left, y - at.actualBoundingBoxAscent); g.scale(h / 870, h / 870); g.fill(SIGN); g.restore()
+  g.textAlign = 'left'; g.fillText(rest, left + w + gap, y)
 }
 export const round = (g, x, y, w, h, r, color) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = color; g.fill() }
 export function tick(g, x, y, s, color) { g.beginPath(); g.moveTo(x - s * 0.5, y + s * 0.02); g.lineTo(x - s * 0.12, y + s * 0.38); g.lineTo(x + s * 0.52, y - s * 0.36); g.lineWidth = s * 0.24; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = color; g.stroke() }

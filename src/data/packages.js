@@ -49,7 +49,10 @@ export const OFFERS = [...PACKAGES, ...ADDONS]
 export const PAGES = OFFERS.filter((o) => o.page)
 // Pages that are not a package. The deploy script gives each one its own file.
 export const SCREENS = [
-  { slug: 'plans', name: 'Plans' },
+  { slug: 'products', name: 'Products' },
+  { slug: 'pricing', name: 'Pricing' },
+  { slug: 'know-your-prices', name: 'Know your prices' },
+  { slug: 'plans', name: 'Pricing' }, // the old address, sends on to /pricing
   { slug: 'e-invoicing', name: 'UAE E-invoicing' },
   { slug: 'features', name: 'All the features' },
   { slug: 'contact', name: 'Contact' },

@@ -47,7 +47,7 @@ export default function Compare({ mine }) {
           </tbody>
         </table>
       </div>
-      <p className="cmp__key"><span><Mark v="y" /> Included</span><span><Mark v="x" /> Added for a monthly fee</span><span><Mark v="n" /> Not part of this plan</span></p>
+      <p className="cmp__key"><span><Mark v="y" /> Included</span><span><Mark v="x" /> Costs extra</span><span><Mark v="n" /> Not part of this plan</span></p>
     </>
   )
 }

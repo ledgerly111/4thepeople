@@ -4,6 +4,7 @@ import Btn from '../ui/Btn'
 import Art from '../ui/Art'
 import ByteAurora from '../components/byte/ByteAurora'
 import Morning from '../ui/Morning'
+import { Words } from '../ui/Money'
 
 const FEED = [
   ['Discount 15%', 'Asked by the cashier, till 2', 'Waiting', 'warn'],
@@ -31,7 +32,7 @@ export default function Bento() {
           <div className="feed" aria-hidden="true">
             <div className="feed__run">
               {[...FEED, ...FEED].map(([t, s, state, tone], i) => (
-                <article key={i}><b className={`is-${tone}`}>{state}</b><strong>{t}</strong><small>{s}</small></article>
+                <article key={i}><b className={`is-${tone}`}>{state}</b><strong>{t}</strong><small><Words>{s}</Words></small></article>
               ))}
             </div>
           </div>

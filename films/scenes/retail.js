@@ -47,8 +47,8 @@ export default {
       g.globalAlpha = 1
       const total = GOODS.reduce((a, [, p], i) => a + p * out(seg(t, SCAN[i], SCAN[i] + 0.6)), 0) * fade
       round(g, 32, H - 206, 936, 174, 44, paid(t) ? '#1d7a4a' : C.ink)
-      text(g, paid(t) ? 'Paid' : 'Total AED', 80, H - 118, 52, { color: '#fff', weight: 600 })
-      text(g, money(total), 920, H - 115, 104, { color: '#fff', weight: 600, face: 'Outfit', align: 'right', track: -0.03 })
+      text(g, paid(t) ? 'Paid' : 'Total', 80, H - 118, 52, { color: '#fff', weight: 600 })
+      text(g, `AED ${money(total)}`, 920, H - 115, 104, { color: '#fff', weight: 600, face: 'Outfit', align: 'right', track: -0.03 })
     })
     scene.add(at(screen, square ? 0 : 0.9, square ? 4.1 : 3.72, -1.25, square ? 0 : -0.1))
     screen.rotation.x = -0.09

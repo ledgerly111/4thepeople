@@ -51,6 +51,3 @@ export function useSettled({ threshold = 0.25, most = 900 } = {}) {
   }, [inView, on, most])
   return [ref, on]
 }
-
-// The request form is its own screen on a phone, and the foot of every page on a desktop.
-export const useContactLink = () => (useIsPhone() ? '/contact' : '#contact')

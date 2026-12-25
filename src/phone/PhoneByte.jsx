@@ -4,6 +4,7 @@ import Art from '../ui/Art'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
 import Story from '../ui/Story'
+import { Words } from '../ui/Money'
 import { usePlan } from '../lib/plan'
 import { reducedMotion } from '../lib/hooks'
 import { TALK } from './examples'
@@ -41,7 +42,7 @@ export default function PhoneByte() {
             <div key={i} className="pb__turn">
               <p className="pb__me">{t.ask}</p>
               {wait ? <p className="pb__wait"><i /><i /><i /><span className="sr">BYTE is thinking</span></p> : (
-                <div className="pb__byte"><p>{t.reply}</p><dl>{t.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+                <div className="pb__byte"><p><Words>{t.reply}</Words></p><dl>{t.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
               )}
             </div>
           )

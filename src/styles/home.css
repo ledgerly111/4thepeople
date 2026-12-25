@@ -1,16 +1,10 @@
-/* Hero: a lilac field with rounded shoulders; the dashboard hangs over its lower edge. */
-.hero { position: relative; padding: 150px 20px 0; perspective: 1600px; isolation: isolate; }
-.hero::before { content: ''; position: absolute; z-index: -1; inset: 0 0 240px; border-radius: 0 0 64px 64px; background: var(--haze); }
-.hero__copy { position: relative; z-index: 2; text-align: center; }
+/* Parts of the page heads */
 .hero__sub { max-width: 52ch; margin: 20px auto 0; color: var(--soft); font-size: 18px; text-wrap: balance; }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
-.hero__stage { position: relative; width: min(1080px, 100% - 40px, (100svh - 96px) * 1.777); margin: 58px auto 0; }
-.hero__win { transform-origin: 50% 0; box-shadow: 0 50px 70px -60px #2a2052; }
 .hero__fine { margin-top: 18px; text-align: center; font-size: 13px; color: var(--muted); }
 .hero__art { position: absolute; z-index: 1; width: clamp(120px, 15vw, 220px); }
 .hero__art.is-l { left: max(2vw, calc(50% - 680px)); top: 176px; }
 .hero__art.is-r { right: max(2vw, calc(50% - 680px)); top: 250px; }
-.hero__art.is-shape { width: 62px; } .is-ball { left: calc(50% - 400px); top: 128px; } .is-star { right: calc(50% - 390px); top: 158px; } .hero__art.is-cube { left: max(1.5vw, calc(50% - 640px)); top: 470px; width: 74px; } .hero__art.is-ring { right: max(1.5vw, calc(50% - 650px)); top: 540px; width: 84px; }
 
 /* Packages explorer */
 .packs__panel { display: grid; grid-template-columns: 260px 1fr; gap: 14px; margin-top: 44px; padding: 14px; border-radius: 40px; background: var(--paper); }
@@ -130,4 +124,4 @@
   .addons__row .addon:nth-child(n) { grid-column: span 6; } .addons__row .addon:nth-child(7) { grid-column: span 12; }
   .hero__art { display: none; } .bento > :nth-child(-n + 2) { min-height: 356px; }
 }
-@media (min-width: 1081px) and (max-width: 1240px) { .hero__art { width: 120px; } .hero__art.is-l { top: 120px; } .hero__art.is-r { top: 330px; } .hero__art.is-shape { display: none; } .core__cards { zoom: 0.86; } }
+@media (min-width: 1081px) and (max-width: 1240px) { .hero__art { width: 120px; } .hero__art.is-l { top: 120px; } .hero__art.is-r { top: 330px; } .core__cards { zoom: 0.86; } }

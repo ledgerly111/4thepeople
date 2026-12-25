@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "films": "node films/render.mjs",
+    "price-list": "node scripts/price-list.mjs",
     "deploy": "node scripts/deploy-pages.mjs"
   },
   "dependencies": {

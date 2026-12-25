@@ -37,7 +37,7 @@ export function crate(color = C.orange, s = 1) {
   return g
 }
 export function terminal() {
-  const face = decal(0.62, 0.5, 300, (c, W, H) => { round(c, 0, 0, W, H, 26, '#dff5e6'); text(c, 'AED', W / 2, H * 0.3, 34, { align: 'center', color: '#15653b' }); text(c, '68.50', W / 2, H * 0.65, 56, { align: 'center', weight: 700, color: '#15653b' }) }, 0.6)
+  const face = decal(0.62, 0.5, 300, (c, W, H) => { round(c, 0, 0, W, H, 26, '#dff5e6'); text(c, 'AED 68.50', W / 2, H / 2, 42, { align: 'center', weight: 700, color: '#15653b' }) }, 0.6)
   face.position.set(0, 0.28, 0.163)
   const body = group(slab(0.82, 1.24, 0.16, 0.16, C.ink), face)
   for (let i = 0; i < 9; i++) body.add(box(0.17, 0.12, 0.06, 0.03, i === 8 ? C.mint : i === 6 ? C.coral : '#6d6880', -0.21 + (i % 3) * 0.21, -0.12 - Math.floor(i / 3) * 0.16, 0.16))
