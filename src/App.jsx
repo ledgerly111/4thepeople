@@ -10,6 +10,7 @@ import Tabs from './phone/Tabs'
 import Features from './sections/Features'
 import Contact from './sections/Contact'
 import EinvoicePage from './pages/EinvoicePage'
+import { ByteProvider } from './byte/host'
 
 // The phone and the desktop have different home, products, pricing, package and BYTE pages. Each visitor
 // loads one set.
@@ -81,7 +82,7 @@ function Site() {
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-      <PlanProvider><Site /></PlanProvider>
+      <PlanProvider><ByteProvider><Site /></ByteProvider></PlanProvider>
     </BrowserRouter>
   )
 }

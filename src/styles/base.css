@@ -56,7 +56,7 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .ic { display: block; flex-shrink: 0; object-fit: contain; }
 .num { font-variant-numeric: tabular-nums; }
 /* An amount: the dirham symbol stands on the line and is as tall as the digits. */
-.money { position: relative; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.money { position: relative; direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dirham { display: inline; height: max(12px, 0.72em); width: auto; margin-right: 0.2em; vertical-align: baseline; fill: currentColor; }
 .logo { display: block; width: 100%; height: auto; }
 .logo__four, .logo__tp { fill: var(--ink); }

@@ -73,7 +73,7 @@
 .sb__group.is-open li { opacity: 1; transform: none; transition: opacity 0.3s calc(60ms + var(--i) * 26ms), transform 0.45s var(--out) calc(60ms + var(--i) * 26ms); }
 .sb__foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 0; }
 .sb__mail { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--pink); transition: transform 0.4s var(--spring); }
-.sb__ask { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 13px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; transition: transform 0.4s var(--spring); }
+.sb__ask { border: 0; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 13px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; transition: transform 0.4s var(--spring); }
 .sb__mail:active, .sb__ask:active { transform: scale(0.94); }
 
 .foot { position: relative; padding: 56px 20px calc(36px + env(safe-area-inset-bottom)); background: var(--paper); border-radius: 40px 40px 0 0; }

@@ -15,6 +15,7 @@ npm install
 npm run dev      # local dev server
 npm run build    # production build into dist/
 npm run price-list  # make the price list PDF again, after changing a price
+npm run byte     # build and deploy Byte's backend, after changing a price or a product
 npm run deploy   # build for GitHub Pages and push it to the gh-pages branch
 ```
 
@@ -52,6 +53,30 @@ Live: https://ledgerly111.github.io/4thepeople/
 - `src/lib/plan.jsx` remembers what a visitor chose in the calculator and added to their
   request.
 - `src/styles/` is plain CSS, split the same way as the folders above.
+
+## Byte, the chat
+
+Byte answers visitors on every page: what 4TP does, which package fits and what it costs.
+
+- `src/byte/` is the chat. `host.jsx` has the button and `openByte('a question')`; `ByteChat.jsx` is the
+  window, fetched when it is first opened; `useByte.js` talks to the backend and keeps the chat in the
+  visitor's own browser tab.
+- `supabase/functions/website-byte/` is the backend, an Edge Function. `knowledge.js` writes Byte's
+  instructions and its look-ups from `src/data/`, and works out prices with `src/lib/quote.js`, so Byte
+  and the calculator cannot disagree. After changing a price or a product run `npm run byte`, or Byte
+  keeps giving the old one.
+- `index.js` holds the AI key (the secret `WEBSITE_BYTE_API_KEY`, never in this repository), and lets a
+  visitor ask 10 questions a minute and 100 a day, and the whole site 2,000 a day. A new address for the
+  site has to be added to `SITES` there.
+- The AI is a free service that leaves about one request in six without an answer, so a silent request is
+  sent again after 3.5 seconds and then to other models. `WEBSITE_BYTE_MODELS` overrides the list.
+- It runs in the Supabase project of the Typing Centre software and must stay apart from it: only things
+  named `website-byte` or `website_byte` are ours (`supabase/website-byte.sql`). Nothing else there is
+  read or changed. Messages are not stored; the limit keeps a hash that changes every day.
+
+```bash
+SUPABASE_ACCESS_TOKEN=... npm run byte
+```
 
 ## Shooting the films
 

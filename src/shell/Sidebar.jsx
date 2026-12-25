@@ -7,6 +7,7 @@ import Icon from '../ui/Icon'
 import ByteAurora from '../components/byte/ByteAurora'
 import { reducedMotion } from '../lib/hooks'
 import { usePlan } from '../lib/plan'
+import { useByteChat } from '../byte/host'
 
 const SECTIONS = [
   { key: 'packages', title: 'Business software', items: PACKAGES.map((p) => ({ to: p.to, icon: p.icon, tone: p.tone, label: p.name })) },
@@ -23,6 +24,7 @@ const sectionOf = (path) => SECTIONS.find((s) => s.key !== 'site' && s.items.som
 export default function Sidebar({ open, setOpen }) {
   const { pathname, hash } = useLocation()
   const { picked } = usePlan()
+  const { openByte } = useByteChat()
   const [section, setSection] = useState(() => sectionOf(pathname))
   const panel = useRef(null)
   const button = useRef(null)
@@ -135,7 +137,7 @@ export default function Sidebar({ open, setOpen }) {
         </div>
         <div data-row className="sb__foot">
           <a href="mailto:hello@4tp.ae" className="sb__mail" aria-label="Email hello@4tp.ae"><Icon name="envelope" size={16} /></a>
-          <Link to="/byte-ai" onClick={close} className="sb__ask"><ByteAurora size={22} state={open ? 'idle' : 'static'} />Meet BYTE</Link>
+          <button type="button" onClick={() => { close(); openByte() }} className="sb__ask"><ByteAurora size={22} state={open ? 'idle' : 'static'} title="" />Ask Byte</button>
         </div>
       </nav>
     </>

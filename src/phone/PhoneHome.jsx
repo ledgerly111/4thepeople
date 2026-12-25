@@ -15,6 +15,7 @@ import { coverOf } from '../ui/films'
 import { fetchLater } from '../ui/pictures'
 import { FILMS } from '../data/films'
 import BusinessRow from './BusinessRow'
+import AskByte from '../byte/AskByte'
 import { usePlan } from '../lib/plan'
 import { perWhat } from '../lib/quote'
 
@@ -39,6 +40,8 @@ export default function PhoneHome() {
         <article className="is-sky"><h3>Websites</h3><p>In English and Arabic, made for phones, with a WhatsApp button.</p><SiteDemo /><div className="does__foot"><p>From <Money v={SITES[0].price} />, once</p><Btn to="/products#websites" variant="mini">Websites</Btn></div></article>
         <article className="is-pink"><h3>Digital marketing</h3><p>Posts, short videos, Google and one ad campaign every month.</p><PostsDemo /><div className="does__foot"><p><Money v={MARKETING} /> a month</p><Btn to="/products#marketing" variant="mini">Marketing</Btn></div></article>
       </section>
+
+      <AskByte />
 
       <section id="packages" className="ph__pick">
         <h2>What do you run?</h2>

@@ -1,4 +1,5 @@
 import { MARKETING, LOWEST, SITES } from '../data/prices'
+import AskByte from '../byte/AskByte'
 import { About, Bundles, BusinessGrid, Steps, Together } from '../sections/Company'
 import Contact from '../sections/Contact'
 import { Deadline } from '../sections/Einvoice'
@@ -46,6 +47,8 @@ export default function DesktopHome() {
           </Reveal>
         </div>
       </section>
+
+      <AskByte />
 
       <section id="startup" className="wrap">
         <div className="addons__head"><Title lines={['Take one,', 'or take it together']} /><p className="lede">Starting a business? The Startup plans put the software, the website and the marketing on one bill.</p></div>
