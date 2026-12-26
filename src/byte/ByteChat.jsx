@@ -93,7 +93,7 @@ function ByteTurn({ m, last, busy, onAsk, onAgain, onLeave }) {
   return (
     <article className={`bt ${writing ? 'is-live' : ''}`}>
       {m.live && !m.text ? <Working m={m} /> : (
-        <p className="bw"><ByteAurora size={40} state={!last || m.failed ? 'static' : writing ? 'typing' : 'done'} title="" /><strong>Byte</strong></p>
+        <p className="bw"><ByteAurora size={40} state={!last || m.failed ? 'static' : writing ? 'typing' : 'done'} title="" /><strong>BYTE</strong></p>
       )}
       <div className="bt__in">
         {!m.live && !m.failed && looked.length ? (
@@ -242,7 +242,7 @@ export default function ByteChat({ open, side, onClose, first }) {
       <header className="byte__top" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <i className="byte__grab" aria-hidden="true" />
         {log.length ? <ByteAurora size={38} state={busy ? 'thinking' : 'static'} title="" /> : null}
-        <h2>{log.length ? 'Byte' : ''}</h2>
+        <h2>{log.length ? 'BYTE' : ''}</h2>
         {log.length ? <button type="button" className="byte__new" onClick={() => { clear(); setDraft('') }}><Icon name="plus" size={12} />New chat</button> : null}
         <button type="button" className="byte__x" aria-label="Close the chat" onClick={onClose}><Icon name={phone ? 'chevron-down' : 'xmark'} size={16} /></button>
       </header>
@@ -254,7 +254,7 @@ export default function ByteChat({ open, side, onClose, first }) {
             : <ByteTurn key={m.id} m={m} last={m === end} busy={busy} onAsk={send} onAgain={again} onLeave={onLeave} />)) : (
               <div className="byte__hi">
                 <ByteAurora size={phone ? 118 : 104} state={open ? 'idle' : 'static'} title="" />
-                <h3>Hi, I’m Byte</h3>
+                <h3>BYTE</h3>
                 <Greeting on={open} />
                 <ul>{STARTERS.map((s, i) => <li key={s.text} style={{ '--i': i }}><button type="button" className={`is-${s.tone}`} dir="auto" onClick={() => send(s.text)}><i><Icon name={s.icon} size={16} /></i><span>{s.text}</span></button></li>)}</ul>
               </div>
