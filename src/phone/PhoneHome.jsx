@@ -73,7 +73,7 @@ export default function PhoneHome() {
       <Link to="/e-invoicing" className="ph__einv is-yellow">
         <Art name="deadline" icon="clock" />
         <h2>E-invoicing starts 1 July 2027</h2>
-        <p>Three plans, from <Money v={EINVOICE_PRICE.Light} /> a month.</p>
+        <p>Plans from <Money v={EINVOICE_PRICE.Light} /> a month.</p>
         <i className="go"><Icon name="arrow-right" size={14} /></i>
       </Link>
     </div>

@@ -29,7 +29,7 @@ export default function PhoneProducts() {
       <Websites />
       <Marketing />
       <div className="ph is-after">
-        <Link to="/e-invoicing" className="ph__einv is-yellow"><Art name="einvoice-base" icon="file-signature" /><h2>UAE e-invoicing</h2><p>Three plans that sit on top of any package.</p><i className="go"><Icon name="arrow-right" size={14} /></i></Link>
+        <Link to="/e-invoicing" className="ph__einv is-yellow"><Art name="einvoice-base" icon="file-signature" /><h2>UAE e-invoicing</h2><p>Plans that sit on top of any package.</p><i className="go"><Icon name="arrow-right" size={14} /></i></Link>
         <section id="addons" className="ph__addons">
           <h2>Add what you need</h2>
           <ul className="swipe">{ADDONS.filter((a) => a.slug !== 'e-invoicing').map((a) => <AddonCard key={a.slug} addon={a} />)}</ul>

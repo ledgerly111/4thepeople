@@ -1,4 +1,4 @@
-// The packages as plans, the three e-invoicing plans and the feature comparison. Prices are in prices.js.
+// The packages as plans, the e-invoicing plans and the feature comparison. Prices are in prices.js.
 import { PACKAGES } from './packages'
 
 const tools = (slug, n) => PACKAGES.find((p) => p.slug === slug).modules.slice(0, n).map((m) => m.name)
@@ -16,11 +16,13 @@ export const PLANS = [
 export const ENTERPRISE_PLAN = { slug: 'enterprise', name: 'Enterprise', tone: 'ink', for: 'Several branches or businesses', gets: ['Any mix of packages', 'Users and branches as agreed', 'Help with setup and data', 'Custom screens and reports'] }
 
 export const EINVOICE = [
-  { id: 'Light', art: 'einvoice-base', tone: 'sky', big: '200', unit: 'e-invoices a month', for: 'Shops, typing centres and restaurants', points: ['Send invoices and credit notes', 'Receive supplier e-invoices', 'Alerts at 80% and 100%'] },
-  { id: 'Plus', art: 'einvoice-plus', tone: 'pink', big: '500', unit: 'a month, shared by the company', for: 'Contractors, wholesalers and small groups', points: ['Unlimited* for one branch we choose with you', 'Report by branch', 'Everything in Light'] },
-  { id: 'Unlimited', art: 'einvoice-ultra', tone: 'violet', big: 'Unlimited*', unit: 'for every branch', for: 'Supermarkets, distributors and groups', points: ['No branch to choose, all are covered', 'Report by branch', 'Priority help'] },
+  { id: 'Light', art: 'einvoice-base', tone: 'sky', big: '100', unit: 'e-invoices a month', for: 'Shops, typing centres and restaurants', points: ['Send invoices and credit notes', 'Receive supplier e-invoices', 'Alerts at 80% and 100%'] },
+  { id: 'Plus', art: 'einvoice-plus', tone: 'pink', big: '300', unit: 'e-invoices a month, shared by the company', for: 'Contractors, wholesalers and small groups', points: ['Unlimited* for one branch we choose with you', 'Report by branch', 'Everything in Light'] },
+  { id: 'Ultra', art: 'einvoice-ultra', tone: 'violet', big: '1,500', unit: 'e-invoices a month, for every branch', for: 'Supermarkets, distributors and groups', points: ['No branch to choose, all are covered', 'Report by branch', 'Priority help'] },
 ]
-export const FAIR_USE = '* Fair use. Unlimited covers up to 2,000 e-invoices a month for the company. If you send more, we agree a price with you first.'
+// Truly unlimited, with no fixed price. `not` lists the packages it is never sold with.
+export const EINVOICE_INVITE = { id: 'Unlimited', slug: 'einvoice-unlimited', art: 'enterprise', tone: 'mint', big: 'Unlimited', line: 'No limit, on any branch. We offer it to companies we choose and agree the price with each one.', not: ['van-sales'], except: 'Not available for Van Sales.' }
+export const FAIR_USE = '* Fair use. Plus covers up to 500 e-invoices a month in total with its unlimited branch, and each unlimited branch you add brings 200 more.'
 
 export const COUNTS = ['A tax invoice you send to a company or government office', 'A credit note for one of those invoices', 'A supplier e-invoice you receive']
 export const NEVER_COUNTS = ['Receipts for walk-in customers', 'Quotations and proforma invoices', 'Delivery notes', 'Stock transfers and van loading']

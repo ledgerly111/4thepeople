@@ -29,7 +29,7 @@ export default function ProductsPage() {
       <Websites />
       <Marketing />
       <section id="e-invoicing" className="wrap">
-        <div className="addons__head"><Title lines={['Ready for UAE', 'e-invoicing']} /><p className="lede">Three plans that sit on top of any package. Opening soon.</p></div>
+        <div className="addons__head"><Title lines={['Ready for UAE', 'e-invoicing']} /><p className="lede">Plans that sit on top of any package. Opening soon.</p></div>
         <EinvoicePlans />
         <p className="after"><Btn to="/e-invoicing" variant="line">Dates and what counts</Btn></p>
       </section>

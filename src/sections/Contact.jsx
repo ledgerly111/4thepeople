@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ADDONS, OFFERS, PACKAGES } from '../data/packages'
+import { EINVOICE_INVITE } from '../data/plans'
 import { digits, withVat } from '../data/prices'
 import { quoteOf } from '../lib/quote'
 import Title from '../ui/Title'
@@ -14,6 +15,7 @@ import { useIsPhone } from '../lib/hooks'
 const MAIL = 'hello@4tp.ae'
 const ENTERPRISE = { slug: 'enterprise', name: 'Enterprise', icon: 'building-columns' }
 const EXTRAS = ADDONS.filter((a) => a.slug !== 'e-invoicing')
+const UNLIMITED = { slug: EINVOICE_INVITE.slug, name: `E-invoice ${EINVOICE_INVITE.id}`, icon: 'file-signature' } // shown once it is asked about
 const SERVICES = [{ slug: 'website', name: 'Website', icon: 'globe' }, { slug: 'marketing', name: 'Digital marketing', icon: 'bullhorn' }]
 
 // The calculator's result, as lines in the email.
@@ -21,6 +23,7 @@ const priceText = (q) => [
   '', 'My price from the site (AED, before VAT):',
   ...q.month.map((l) => `- ${l.name}: ${digits(l.amount)} a month`),
   q.monthly ? `Total a month: ${digits(q.monthly)}` : null,
+  q.year ? `Software paid for a year: ${digits(q.year)}, saves ${digits(q.saves)}` : null,
   q.yearly ? `Cloud service: ${digits(q.yearly)} a year` : null,
   q.site ? `Website, ${q.site.copy}: ${digits(q.once)} once` : null,
   `First payment: ${digits(q.first)}, with VAT ${digits(withVat(q.first))}`, '',
@@ -36,7 +39,7 @@ export default function Contact({ as }) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const get = (k) => String(data.get(k) || '').trim()
-    const names = [...OFFERS, ENTERPRISE, ...SERVICES].filter((o) => picked.includes(o.slug)).map((o) => o.name)
+    const names = [...OFFERS, ENTERPRISE, ...SERVICES, UNLIMITED].filter((o) => picked.includes(o.slug)).map((o) => o.name)
     const body = `Name: ${get('name')}\nBusiness: ${get('org')}\nPhone: ${get('phone')}\nInterested in: ${names.join(', ') || 'Not sure yet'}\n${sum ? priceText(sum) : ''}\n${get('message')}`
     window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent('4TP request')}&body=${encodeURIComponent(body)}`
     setSent(true)
@@ -68,7 +71,7 @@ export default function Contact({ as }) {
         </fieldset>
         <fieldset>
           <legend>Add-ons</legend>
-          <div className="chips">{EXTRAS.map(chip)}</div>
+          <div className="chips">{[...EXTRAS, ...(picked.includes(UNLIMITED.slug) ? [UNLIMITED] : [])].map(chip)}</div>
         </fieldset>
         <div className="contact__fields">
           <label><span>Your name</span><input required name="name" autoComplete="name" /></label>

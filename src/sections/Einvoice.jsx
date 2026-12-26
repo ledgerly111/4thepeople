@@ -1,4 +1,4 @@
-import { COUNTS, DEADLINE_SOURCE, DEADLINE_WHO, DEADLINES, EINVOICE, FAIR_USE, NEVER_COUNTS } from '../data/plans'
+import { COUNTS, DEADLINE_SOURCE, DEADLINE_WHO, DEADLINES, EINVOICE, EINVOICE_INVITE, FAIR_USE, NEVER_COUNTS } from '../data/plans'
 import { BRANCH_MORE, EINVOICE_MORE, EINVOICE_PRICE, digits, withVat } from '../data/prices'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
@@ -8,7 +8,8 @@ import { usePlan } from '../lib/plan'
 import { useSettled } from '../lib/hooks'
 
 export function EinvoicePlans() {
-  const { setQuote } = usePlan()
+  const { setQuote, add } = usePlan()
+  const u = EINVOICE_INVITE
   return (
     <>
       <ul className="einv__grid">
@@ -27,7 +28,12 @@ export function EinvoicePlans() {
           </li>
         ))}
       </ul>
-      <p className="fair">{FAIR_USE} On Light and Plus, each e-invoice above the limit is <Money v={EINVOICE_MORE} />. On Plus, each unlimited branch after the first is <Money v={BRANCH_MORE} /> a month.</p>
+      <section className={`invite is-${u.tone}`}>
+        <Art name={u.art} icon="file-signature" />
+        <div><h3>E-invoice {u.id}</h3><p className="invite__by">By invitation</p><p>{u.line}</p><p className="invite__not">{u.except}</p></div>
+        <Btn to="/contact" onClick={() => add(u.slug)}>Ask us about it</Btn>
+      </section>
+      <p className="fair">{FAIR_USE} On Light, Plus and Ultra, each e-invoice above the plan is <Money v={EINVOICE_MORE} />. On Plus, each unlimited branch after the first is <Money v={BRANCH_MORE} /> a month.</p>
     </>
   )
 }

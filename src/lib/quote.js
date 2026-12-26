@@ -1,5 +1,5 @@
 import { PACKAGES } from '../data/packages'
-import { BRANCH_MORE, CLOUD, EINVOICE_PRICE, EXTRA_PRICE, MARKETING, MARKETING_ALONE, SITES, SOFTWARE, USER } from '../data/prices'
+import { BRANCH_MORE, CLOUD, EINVOICE_PRICE, EXTRA_PRICE, MARKETING, MARKETING_ALONE, SITES, SOFTWARE, USER, YEAR_MONTHS } from '../data/prices'
 
 // What the visitor has chosen in the calculator. `slug` is a package or 'none', for a website or
 // marketing without software.
@@ -17,7 +17,13 @@ export function quoteOf(q) {
   if (soft) {
     let more = q.more
     if (soft.counts) {
-      soft.counts.forEach((c) => { add('software', count(q[c.id], c.one, c.many), q[c.id] * c.price); users += q[c.id] * c.users })
+      soft.counts.forEach((c) => {
+        const full = c.then ? Math.min(q[c.id], c.then.after) : q[c.id]
+        const rest = q[c.id] - full
+        add('software', count(full, c.one, c.many), full * c.price)
+        if (rest) add('software', count(rest, `more ${c.one}`, `more ${c.many}`), rest * c.then.price)
+        users += q[c.id] * c.users
+      })
     } else {
       add('software', `${name}, 1 user`, soft.price)
       users = 1
@@ -25,7 +31,7 @@ export function quoteOf(q) {
     }
     add('people', count(more, 'more user', 'more users'), more * USER)
     users += more
-    if (q.einvoice !== 'None') add('einvoice', `E-invoice ${q.einvoice}`, EINVOICE_PRICE[q.einvoice])
+    if (EINVOICE_PRICE[q.einvoice]) add('einvoice', `E-invoice ${q.einvoice}`, EINVOICE_PRICE[q.einvoice])
     if (q.einvoice === 'Plus') add('einvoice', count(q.branches - 1, 'more unlimited branch', 'more unlimited branches'), (q.branches - 1) * BRANCH_MORE)
     EXTRA_PRICE.filter((e) => q.extras.includes(e.id)).forEach((e) => add('extras', e.name, e.price))
   }
@@ -33,10 +39,13 @@ export function quoteOf(q) {
   const site = SITES.find((s) => s.id === q.site)
   const monthly = month.reduce((sum, l) => sum + l.amount, 0)
   const yearly = soft ? CLOUD : 0
+  const software = month.filter((l) => l.part !== 'einvoice' && l.part !== 'marketing').reduce((sum, l) => sum + l.amount, 0)
   const once = site?.price ?? 0
   return {
     name, users, month, monthly, yearly, once, site,
     first: monthly + yearly + once,
+    // The software paid for a whole year at once, and what that saves.
+    year: software * YEAR_MONTHS, saves: software * (12 - YEAR_MONTHS),
     bundle: soft && site ? (q.marketing ? 'Startup Premium' : 'Startup') : null,
   }
 }

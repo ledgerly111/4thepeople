@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { CORE, PACKAGES } from '../data/packages'
 import { MARKETING_ADS, MARKETING_GETS, WEBSITE_GETS } from '../data/company'
-import { EINVOICE, FAIR_USE, IN_ALL } from '../data/plans'
+import { EINVOICE, EINVOICE_INVITE, FAIR_USE, IN_ALL } from '../data/plans'
 import { BRANCH_MORE, CLOUD, EINVOICE_MORE, EINVOICE_PRICE, EXTRA_PRICE, MARKETING, MARKETING_ALONE, SITES, SITE_YEAR, SOFTWARE, STARTUP_MONTHS, USER, withVat } from '../data/prices'
 import { quoteOf } from '../lib/quote'
 import { PRICE_LIST } from '../lib/links'
@@ -76,7 +76,7 @@ export default function KnowPrices() {
               <div className="ask__card">
                 {soft.counts ? (
                   <>
-                    {soft.counts.map((c) => <Stepper key={c.id} label={c.label} note={<><Money v={c.price} /> a month each. {c.note}</>} value={q[c.id]} min={c.min} max={c.max} onChange={(v) => setQuote({ [c.id]: v })} />)}
+                    {soft.counts.map((c) => <Stepper key={c.id} label={c.label} note={<><Money v={c.price} /> a month each{c.then ? <>, and <Money v={c.then.price} /> from the {c.then.from}</> : null}. {c.note}</>} value={q[c.id]} min={c.min} max={c.max} onChange={(v) => setQuote({ [c.id]: v })} />)}
                     <Stepper label="More users" note={<><Money v={USER} /> a month each, for {soft.per === 'van' ? 'the office and the warehouse' : 'managers and waiters with their own sign-in'}.</>} value={q.more} min={0} max={200} onChange={(more) => setQuote({ more })} />
                   </>
                 ) : <Stepper label="Users" note="Everyone who signs in" value={q.users} min={1} max={200} slide={30} onChange={(users) => setQuote({ users })} />}
@@ -88,9 +88,10 @@ export default function KnowPrices() {
             <Part title="Which e-invoicing plan?" note="E-invoicing is opening soon. Most businesses must start by 1 July 2027.">
               <div className="choices" role="group" aria-label="E-invoicing plan">
                 <Choice on={q.einvoice === 'None'} onClick={() => setQuote({ einvoice: 'None' })} name="Not now" line="Add it later" price={<Money v={0} />} />
-                {EINVOICE.map((x) => <Choice key={x.id} tone={x.tone} on={q.einvoice === x.id} onClick={() => setQuote({ einvoice: x.id })} name={x.id} line={x.id === 'Unlimited' ? 'Every branch, fair use applies' : x.id === 'Plus' ? '500 a month, and one unlimited branch' : '200 a month'} price={<Money v={EINVOICE_PRICE[x.id]} />} more="a month" />)}
+                {EINVOICE.map((x) => <Choice key={x.id} tone={x.tone} on={q.einvoice === x.id} onClick={() => setQuote({ einvoice: x.id })} name={x.id} line={`${x.big} a month${{ Plus: ', and one unlimited* branch', Ultra: ', for every branch' }[x.id] ?? ''}`} price={<Money v={EINVOICE_PRICE[x.id]} />} more="a month" />)}
               </div>
               {q.einvoice === 'Plus' ? <div className="ask__card"><Stepper label="Unlimited branches" note={<>We choose them with you. One is in the price, each one more is <Money v={BRANCH_MORE} /> a month.</>} value={q.branches} min={1} max={30} onChange={(branches) => setQuote({ branches })} /></div> : null}
+              {EINVOICE_INVITE.not.includes(q.slug) ? null : <p className="ask__invite"><strong>E-invoice Unlimited</strong> has no limit and no fixed price. We offer it to companies we choose. <Link to="/contact" onClick={() => add(EINVOICE_INVITE.slug)}>Ask us about it</Link></p>}
             </Part>
           ) : null}
 
@@ -131,6 +132,7 @@ export default function KnowPrices() {
               </dl>
             </>
           )}
+          {sum.year ? <p className="bill__year"><Icon name="check" size={12} /><span>Pay for the software by the year and it is <Money v={sum.year} />. You save <Money v={sum.saves} />, which is 2 months free.</span></p> : null}
           <Btn className="btn--wide" onClick={ask}>Ask for this price</Btn>
           <button type="button" className="bill__pdf" onClick={save} disabled={empty}><Icon name="file-arrow-down" size={16} />Save my price as a PDF</button>
           <p className="bill__note" role="status">{making || 'Prices are before 5% VAT unless it says so. This is an estimate, and your quote confirms it.'}</p>
@@ -144,7 +146,7 @@ export default function KnowPrices() {
           {sum.site ? <Gets title="Your website" items={[sum.site.copy, ...WEBSITE_GETS.slice(1)]} /> : null}
           {q.marketing ? <Gets title="Marketing, every month" items={MARKETING_GETS} /> : null}
           {sum.bundle ? <Gets title={`With ${sum.bundle}`} items={['Your place on Google Maps', 'Setup and staff training', 'Your customers and products moved in']} /> : null}
-          {pkg && e ? <p className="pnote">{FAIR_USE} On Light and Plus, each e-invoice above the limit is <Money v={EINVOICE_MORE} />.</p> : null}
+          {pkg && e ? <p className="pnote">{q.einvoice === 'Plus' ? `${FAIR_USE} ` : ''}Each e-invoice above the plan is <Money v={EINVOICE_MORE} />.</p> : null}
         </section>
       </div>
       <section className="know__list is-lilac"><Art name="price-soon" icon="wallet" /><div><h2>The whole price list</h2><p>Every product and plan on paper, to keep or to send to your partner.</p></div><div className="know__links"><Btn href={PRICE_LIST} download="4TP price list.pdf" icon="file-arrow-down">Download the PDF</Btn><Btn to="/pricing" variant="line">See it here</Btn></div></section>

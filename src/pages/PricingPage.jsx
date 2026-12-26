@@ -21,7 +21,7 @@ export default function PricingPage() {
         <InAll />
       </header>
       <section className="wrap plans"><Plans /><MorePrices /></section>
-      <section id="e-invoicing" className="wrap"><Title lines={['Three e-invoicing plans']} /><EinvoicePlans /></section>
+      <section id="e-invoicing" className="wrap"><Title lines={['E-invoicing plans']} /><EinvoicePlans /></section>
       <section className="wrap"><Title lines={['Startup plans']} /><Bundles /></section>
       <Websites />
       <Marketing />

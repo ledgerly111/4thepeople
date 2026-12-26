@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ASK_EXTRAS, ENTERPRISE_PLAN, IN_ALL, PLANS } from '../data/plans'
 import { PACKAGES } from '../data/packages'
-import { CLOUD, ENTERPRISE, EXTRA_PRICE, SOFTWARE, USER, withVat } from '../data/prices'
+import { CLOUD, ENTERPRISE, EXTRA_PRICE, SOFTWARE, USER, YEAR_MONTHS, withVat } from '../data/prices'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
 import Art from '../ui/Art'
@@ -14,7 +14,7 @@ const iconOf = (slug) => PACKAGES.find((o) => o.slug === slug)?.icon ?? 'buildin
 export function Rate({ slug }) {
   const s = SOFTWARE[slug]
   if (!s.counts) return <ul className="rate"><li><Money v={s.price} /><span>with 1 user</span></li><li><Money v={USER} /><span>each user more</span></li></ul>
-  return <ul className="rate">{s.counts.map((c) => <li key={c.id}><Money v={c.price} /><span>each {c.one}{c.users ? ', with 1 user' : ''}</span></li>)}<li><Money v={USER} /><span>each user more</span></li></ul>
+  return <ul className="rate">{s.counts.map((c) => <li key={c.id}><Money v={c.price} /><span>each {c.one}{c.users ? ', with 1 user' : ''}</span></li>)}{s.counts.filter((c) => c.then).map((c) => <li key="then"><Money v={c.then.price} /><span>each {c.one} from the {c.then.from}</span></li>)}<li><Money v={USER} /><span>each user more</span></li></ul>
 }
 
 // `full` opens the list of what is included and drops the button for it.
@@ -53,6 +53,7 @@ export function MorePrices() {
     <ul className="mprices">
       <li><span><Icon name="layer-group" size={18} /></span><div><strong>Cloud service</strong><small>Hosting, for each company</small></div><p><Money v={CLOUD} /><small>a year</small></p></li>
       <li><span><Icon name="users" size={18} /></span><div><strong>Each user more</strong><small>The same for every package</small></div><p><Money v={USER} /><small>a month</small></p></li>
+      <li><span><Icon name="check" size={18} /></span><div><strong>Pay for a year</strong><small>For the software. E-invoicing and marketing stay monthly</small></div><p>2 months free<small>pay for {YEAR_MONTHS}, use 12</small></p></li>
       {EXTRA_PRICE.map((e) => <li key={e.id}><span><Icon name={e.icon} size={18} /></span><div><strong>{e.name}</strong><small>{e.copy}</small></div><p><Money v={e.price} /><small>a month</small></p></li>)}
       {ASK_EXTRAS.map((e) => <li key={e.name}><span><Icon name={e.icon} size={18} /></span><div><strong>{e.name}</strong><small>{e.copy}</small></div><p className="is-ask">Ask us</p></li>)}
     </ul>

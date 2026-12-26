@@ -39,7 +39,7 @@ export const ADDONS = [
   { slug: 'byte-ai', tone: 'lilac', name: 'BYTE AI', icon: 'byte', line: 'Ask about sales, stock or money in English or Arabic. It answers from your live data.' },
   { slug: 'crm', tone: 'pink', name: 'CRM', icon: 'address-book', line: 'Leads with an owner and a next follow-up date, all the way to the quotation.' },
   { slug: 'mcp-server', tone: 'sky', name: 'AI Connectors', icon: 'plug', line: 'Let Claude, ChatGPT and other assistants read your 4TP data and prepare work you approve.' },
-  { slug: 'e-invoicing', tone: 'yellow', to: '/e-invoicing', name: 'UAE E-invoicing', icon: 'file-signature', line: 'E-invoices for companies and government offices, sent through your accredited provider. Three plans.' },
+  { slug: 'e-invoicing', tone: 'yellow', to: '/e-invoicing', name: 'UAE E-invoicing', icon: 'file-signature', line: 'E-invoices for companies and government offices, sent through your accredited provider.' },
   { slug: 'cheques', tone: 'mint', name: 'Cheques & PDC', icon: 'money-check', line: 'Chequebooks, post-dated cheques, printing and clearing, with what is due this week.' },
   { slug: 'scan-studio', tone: 'orange', name: 'Scan Studio', icon: 'file-import', line: 'Scan a supplier’s PDF quotation and turn it into a draft purchase order.' },
   { slug: 'custom-software', tone: 'cyan', name: 'Custom Software', icon: 'code', line: 'Something no package covers? We write it for you, host it and keep it running.' },

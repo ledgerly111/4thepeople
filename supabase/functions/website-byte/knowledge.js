@@ -2,14 +2,14 @@
 // Everything here is public. Costs, margins and provider terms never go in.
 import { ADDONS, CORE, PACKAGES, TYPING_SERVICES } from '../../../src/data/packages'
 import { BUNDLES, MARKETING_ADS, MARKETING_GETS, STEPS, WEBSITE_GETS } from '../../../src/data/company'
-import { ASK_EXTRAS, COMPARE, COMPARE_PLANS, COUNTS, DEADLINES, DEADLINE_WHO, EINVOICE, FAIR_USE, IN_ALL, NEVER_COUNTS } from '../../../src/data/plans'
-import { BRANCH_MORE, CLOUD, EINVOICE_MORE, EINVOICE_PRICE, ENTERPRISE, EXTRA_PRICE, MARKETING, MARKETING_ALONE, SITES, SITE_YEAR, SOFTWARE, STARTUP_MONTHS, USER, withVat } from '../../../src/data/prices'
+import { ASK_EXTRAS, COMPARE, COMPARE_PLANS, COUNTS, DEADLINES, DEADLINE_WHO, EINVOICE, EINVOICE_INVITE, FAIR_USE, IN_ALL, NEVER_COUNTS } from '../../../src/data/plans'
+import { BRANCH_MORE, CLOUD, EINVOICE_MORE, EINVOICE_PRICE, ENTERPRISE, EXTRA_PRICE, MARKETING, MARKETING_ALONE, SITES, SITE_YEAR, SOFTWARE, STARTUP_MONTHS, USER, YEAR_MONTHS, withVat } from '../../../src/data/prices'
 import { START, quoteOf } from '../../../src/lib/quote'
 
 const list = (items) => items.map((i) => `- ${i}`).join('\n')
 const priceOf = (slug) => {
   const s = SOFTWARE[slug]
-  return s.counts ? s.counts.map((c) => `AED ${c.price} a month for each ${c.one}${c.users ? ' (1 user comes with it)' : ''}`).join(', ') : `AED ${s.price} a month with 1 user`
+  return s.counts ? s.counts.map((c) => `AED ${c.price} a month for each ${c.one}${c.users ? ' (1 user comes with it)' : ''}${c.then ? `, and AED ${c.then.price} for each ${c.one} from the ${c.then.from}` : ''}`).join(', ') : `AED ${s.price} a month with 1 user`
 }
 const MARK = { y: 'included', x: 'costs extra', n: 'not part of it', a: 'ask us' }
 const compareOf = (slug) => COMPARE.flatMap(([, rows]) => rows.map(([name, marks]) => `${name}: ${MARK[marks[COMPARE_PLANS.indexOf(slug)]]}`))
@@ -40,6 +40,7 @@ SOFTWARE, monthly
 ${list(PACKAGES.map((p) => `${p.name} (${p.slug}): ${priceOf(p.slug)}. ${p.line}`))}
 - Every extra user is AED ${USER} a month, in every package.
 - The cloud service is AED ${CLOUD} a year for each company.
+- Paying for the software by the year costs ${YEAR_MONTHS} months instead of 12, so 2 months are free. This is for the software, users and extras, not for e-invoicing, marketing or the cloud service.
 - Every package includes ${IN_ALL.join(', ')}, and this core: ${CORE.map((c) => c.name).join(', ')}.
 - Paid on top if wanted: ${EXTRA_PRICE.map((e) => `${e.name} AED ${e.price} a month (${e.copy})`).join('; ')}.
 - No fixed price, ask the team: ${ASK_EXTRAS.map((e) => `${e.name} (${e.copy})`).join('; ')}.
@@ -48,7 +49,8 @@ ${list(PACKAGES.map((p) => `${p.name} (${p.slug}): ${priceOf(p.slug)}. ${p.line}
 E-INVOICING PLANS, monthly, on top of a package. The plans are opening soon; people can choose one now and ask for it.
 ${list(EINVOICE.map((e) => `${e.id}: AED ${EINVOICE_PRICE[e.id]}. ${e.big} ${e.unit}. ${e.points.join('. ')}. For ${e.for}.`))}
 - ${FAIR_USE}
-- Above the 200 of Light or the 500 of Plus, each e-invoice is AED ${EINVOICE_MORE.toFixed(2)}. Each more unlimited branch on Plus is AED ${BRANCH_MORE} a month.
+- E-invoice ${EINVOICE_INVITE.id} is a separate plan, truly without a limit. It has no fixed price and is only given to companies 4TP chooses. ${EINVOICE_INVITE.except} Never quote a price for it or promise it. If someone wants it and does not run vans, point to [the request form](/contact). With Van Sales the biggest plan is Ultra.
+- Above the ${EINVOICE.map((e) => `${e.big} of ${e.id}`).join(', the ')}, each e-invoice is AED ${EINVOICE_MORE.toFixed(2)}. Each more unlimited branch on Plus is AED ${BRANCH_MORE} a month.
 - These count: ${COUNTS.join('; ')}. These never count: ${NEVER_COUNTS.join('; ')}.
 - UAE dates: ${DEADLINES.map((d) => `${d.date}: ${d.copy}`).join('. ')}. ${DEADLINE_WHO}
 - E-invoices go out through an accredited service provider. 4TP makes the software and is not itself the accredited provider.
@@ -76,7 +78,7 @@ export const TOOLS = [
     vans: { type: 'integer', description: 'Van Sales only.' },
     pos: { type: 'integer', description: 'Restaurant only: tills.' },
     kitchens: { type: 'integer', description: 'Restaurant only: kitchen screens. 1 unless they say otherwise.' },
-    einvoice: { type: 'string', enum: ['None', ...EINVOICE.map((e) => e.id)], description: 'None unless asked. Light covers up to 200 e-invoices a month, Plus up to 500, Unlimited more than that.' },
+    einvoice: { type: 'string', enum: ['None', ...EINVOICE.map((e) => e.id)], description: 'None unless asked. Light covers up to 100 e-invoices a month, Plus up to 300 (500 with its chosen branch), Ultra up to 1,500. E-invoice Unlimited cannot be priced.' },
     unlimited_branches: { type: 'integer', description: 'E-invoice Plus only: branches with unlimited invoices. The first one is included.' },
     extras: { type: 'array', items: { type: 'string', enum: EXTRA_PRICE.map((e) => e.id) }, description: EXTRA_PRICE.map((e) => `${e.id} is ${e.name}`).join(', ') },
     website: { type: 'string', enum: ['None', ...SITES.map((s) => s.id)], description: 'None unless asked. Small if they want a website and do not say how big.' },
@@ -129,6 +131,7 @@ export function runTool(name, a) {
         s.monthly ? `TOTAL A MONTH: AED ${s.monthly} (AED ${withVat(s.monthly)} with VAT)` : null,
         s.users ? `Users covered: ${s.users}` : null,
         s.once ? `Website, paid once: AED ${s.once}` : null,
+        s.year ? `If the software is paid for a year at once: AED ${s.year}, which saves AED ${s.saves}. Mention it only if asked about paying yearly.` : null,
         s.yearly ? `Cloud service: AED ${s.yearly} a year, not part of the monthly total` : null,
         `FIRST PAYMENT: AED ${s.first} (AED ${withVat(s.first)} with VAT). It already contains ${[s.monthly && 'the first month', s.once && 'the website', s.yearly && 'the first year of the cloud service'].filter(Boolean).join(', ')}.`,
         s.bundle ? `This is the ${s.bundle} plan, at least ${STARTUP_MONTHS} months.` : null,

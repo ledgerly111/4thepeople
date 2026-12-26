@@ -15,7 +15,7 @@ export function AddonCard({ addon: a, ...rest }) {
       <h3>{a.name}</h3>
       <p>{a.line}</p>
       <div className="addon__foot">
-        {a.slug === 'e-invoicing' ? <span>Three plans, from <Money v={EINVOICE_PRICE.Light} /> a month</span> : <PickButton slug={a.slug} />}
+        {a.slug === 'e-invoicing' ? <span>Plans from <Money v={EINVOICE_PRICE.Light} /> a month</span> : <PickButton slug={a.slug} />}
         {a.to ? <Link to={a.to} className="go" aria-label={`${a.name} details`}><Icon name="arrow-right" size={14} /></Link> : null}
       </div>
     </Reveal>

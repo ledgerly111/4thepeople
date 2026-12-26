@@ -29,7 +29,7 @@ Live: https://ledgerly111.github.io/4thepeople/
   pages, the calculator and the PDF price list all read it. This repository is public, so costs,
   margins and provider terms never go in it. After a change run `npm run price-list`, which writes
   `public/4tp-price-list.pdf` with Chrome.
-- `src/data/plans.js` has the packages as plans, the three e-invoicing plans, the deadlines and the
+- `src/data/plans.js` has the packages as plans, the e-invoicing plans, the deadlines and the
   feature comparison. `src/data/company.js` has what the website and marketing services include, and
   the Startup plans.
 - `src/lib/quote.js` turns a visitor's choices into the lines and totals of `/know-your-prices`

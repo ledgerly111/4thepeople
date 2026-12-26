@@ -83,6 +83,7 @@ export function quoteFile(sum, day = new Date()) {
     y -= third * 15 + 12
   }
   const notes = ['Prices are in UAE dirhams and before 5% VAT unless the line says so. This is an estimate, and your quote confirms it.']
+  if (sum.year) notes.push(`Pay for the software by the year and it is ${digits(sum.year)} dirhams, which saves ${digits(sum.saves)}.`)
   if (sum.month.some((l) => l.part === 'einvoice')) notes.push('E-invoicing is opening soon and is sent through an accredited service provider.')
   if (sum.once) notes.push(`The website price has the domain, hosting and email for the first year. After that they are ${SITE_YEAR} dirhams a year.`)
   if (sum.bundle) notes.push(`${sum.bundle} runs for at least ${STARTUP_MONTHS} months.`)
