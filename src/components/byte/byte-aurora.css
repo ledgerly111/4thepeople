@@ -1,66 +1,64 @@
-/* BYTE's Aurora orb (ByteAurora.jsx). Each state is its own animation; static has none. */
-.byte-aurora { display: block; flex-shrink: 0; overflow: visible; }
-.byte-aurora__body,
-.byte-aurora__swirl,
-.byte-aurora__rings circle { transform-origin: 32px 32px; }
-.byte-aurora__eyes,
-.byte-aurora__dots circle { transform-box: fill-box; transform-origin: center; }
-.byte-aurora__band,
-.byte-aurora__dots,
-.byte-aurora__rings circle { opacity: 0; }
+/* BYTE's orb (ByteAurora.jsx). Sizes are parts of the app's 64 by 64 drawing; the movements are the app's. */
+byte-orb { display: block; box-sizing: border-box; }
+:where(.byte-aurora) { width: var(--orb); aspect-ratio: 1; }
+.byte-aurora { position: relative; flex-shrink: 0; }
+.byte-aurora byte-orb { position: absolute; }
+.byte-aurora__body, .byte-aurora__breath { inset: 0; }
+.byte-aurora__disc { inset: 6.25%; border-radius: 50%; background: #6d28d9; }
+.is-idle .byte-aurora__disc, .is-scanning .byte-aurora__disc { overflow: hidden; isolation: isolate; }
+/* The three blurred lights, drawn once as a round picture that is then only turned, so nothing has to be cut off as it moves. */
+.byte-aurora__swirl { inset: 0; will-change: transform; animation: byte-spin 6s linear infinite; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 56 56'%3E%3CclipPath id='c'%3E%3Ccircle cx='32' cy='32' r='28'/%3E%3C/clipPath%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%236d28d9' d='M0 0h64v64H0z'/%3E%3Cg filter='url(%23b)'%3E%3Ccircle cx='18' cy='20' r='17' fill='%238b5cf6'/%3E%3Ccircle cx='48' cy='24' r='15' fill='%23ff5c8a'/%3E%3Ccircle cx='30' cy='50' r='18' fill='%2338bdf8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / 100% 100%; }
+@keyframes byte-spin { to { transform: rotate(360deg); } }
+.byte-aurora__gloss { inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 56 56'%3E%3CradialGradient id='g' cx='34%25' cy='26%25' r='50%25'%3E%3Cstop stop-color='%23fff' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='27.5' fill='none' stroke='%23fff' stroke-opacity='.3'/%3E%3C/svg%3E") center / 100% 100%; }
+.byte-aurora__eyes { left: 34.375%; top: 37.5%; width: 30.47%; height: 18.75%; }
+.byte-aurora__eyes::before, .byte-aurora__eyes::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 33.33%; border-radius: 50% / 27.08%; background: #fff; }
+.byte-aurora__eyes::after { left: auto; right: 0; }
+.byte-aurora__band { top: 0; left: -61%; width: 32%; height: 100%; background: linear-gradient(90deg, #fff0, #ffffff8c, #fff0); }
+.byte-aurora__dots { left: 37.3%; top: 66.25%; width: 25.4%; height: 6.56%; }
+.byte-aurora__dots byte-orb { left: 0; width: 25.9%; height: 100%; border-radius: 50%; background: #fff; }
+.byte-aurora__dots :nth-child(2) { left: 37.05%; } .byte-aurora__dots :nth-child(3) { left: 74.1%; }
+.byte-aurora__rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.byte-aurora__rings circle { transform-origin: 32px 32px; opacity: 0; animation: byte-ring 1.4s ease-out both; }
+.byte-aurora__rings :nth-child(2) { animation-delay: 0.18s; } .byte-aurora__rings :nth-child(3) { animation-delay: 0.36s; }
 
 /* Idle: floats, breathes, blinks and now and then glances around. */
-.byte-aurora.is-idle .byte-aurora__body { animation: byte-float 3.6s ease-in-out infinite; }
-.byte-aurora.is-idle .byte-aurora__swirl { animation: byte-breathe 3.6s ease-in-out infinite; }
-.byte-aurora.is-idle .byte-aurora__eyes { animation: byte-idle-eyes 7.2s ease-in-out infinite; }
-@keyframes byte-float { 50% { transform: translateY(-3px); } }
+.is-idle > .byte-aurora__body { animation: byte-float 3.6s ease-in-out infinite; }
+.is-idle .byte-aurora__breath { animation: byte-breathe 3.6s ease-in-out infinite; }
+.is-idle .byte-aurora__eyes { animation: byte-idle-eyes 7.2s ease-in-out infinite; }
+@keyframes byte-float { 50% { transform: translateY(-4.7%); } }
 @keyframes byte-breathe { 50% { transform: scale(1.12); opacity: 0.85; } }
 @keyframes byte-idle-eyes {
-  0%, 18%, 100% { transform: translate(0, 0) scaleY(1); }
-  21% { transform: translate(0, 0) scaleY(0.1); }
-  24%, 46% { transform: translate(0, 0) scaleY(1); }
-  52%, 62% { transform: translate(-3.5px, 0) scaleY(1); }
-  70%, 80% { transform: translate(3.5px, -1px) scaleY(1); }
-  86% { transform: translate(0, 0) scaleY(1); }
+  0%, 18%, 24%, 46%, 86%, 100% { transform: none; }
+  21% { transform: scaleY(0.1); }
+  52%, 62% { transform: translate(-18%, 0); }
+  70%, 80% { transform: translate(18%, -8.3%); }
 }
 
-/* Thinking: the light spins while BYTE looks up and to the side, then blinks. */
-.byte-aurora.is-thinking .byte-aurora__swirl { animation: byte-spin 3.2s linear infinite; }
-.byte-aurora.is-thinking .byte-aurora__eyes { animation: byte-ponder 4s ease-in-out infinite; }
-@keyframes byte-spin { to { transform: rotate(360deg); } }
+/* Thinking: looks up and to the side, then blinks. */
+.is-thinking .byte-aurora__eyes { animation: byte-ponder 4s ease-in-out infinite; }
 @keyframes byte-ponder {
   0%, 100% { transform: translate(0, 0) scaleY(1); }
-  20%, 62% { transform: translate(3px, -3px) scaleY(1); }
-  68% { transform: translate(3px, -3px) scaleY(0.12); }
-  74% { transform: translate(3px, -3px) scaleY(1); }
+  20%, 62%, 74% { transform: translate(15.4%, -25%) scaleY(1); }
+  68% { transform: translate(15.4%, -25%) scaleY(0.12); }
 }
 
-/* Scanning (using tools): a band of light sweeps across while the eyes read left and right. */
-.byte-aurora.is-scanning .byte-aurora__band { opacity: 1; animation: byte-band 1.6s ease-in-out infinite; }
-.byte-aurora.is-scanning .byte-aurora__eyes { animation: byte-read 1.6s ease-in-out infinite; }
-.byte-aurora.is-scanning .byte-aurora__swirl { animation: byte-spin 6s linear infinite; }
-@keyframes byte-band { from { transform: translateX(0); } to { transform: translateX(110px); } }
-@keyframes byte-read { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+/* Scanning: the eyes read left and right under a band of light. */
+.byte-aurora__band { animation: byte-band 1.6s ease-in-out infinite; }
+.is-scanning .byte-aurora__eyes { animation: byte-read 1.6s ease-in-out infinite; }
+@keyframes byte-band { to { transform: translateX(611%); } }
+@keyframes byte-read { 0%, 100% { transform: translateX(-15.4%); } 50% { transform: translateX(15.4%); } }
 
-/* Typing: three dots bounce under its eyes while the answer appears. */
-.byte-aurora.is-typing .byte-aurora__eyes { transform: translateY(-2px); }
-.byte-aurora.is-typing .byte-aurora__dots { opacity: 1; }
-.byte-aurora.is-typing .byte-aurora__dots circle { animation: byte-dot 0.9s ease-in-out infinite; }
-.byte-aurora.is-typing .byte-aurora__dots circle:nth-child(2) { animation-delay: 0.15s; }
-.byte-aurora.is-typing .byte-aurora__dots circle:nth-child(3) { animation-delay: 0.3s; }
-.byte-aurora.is-typing .byte-aurora__swirl { animation: byte-spin 8s linear infinite; }
-@keyframes byte-dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-2.6px); } }
+/* Typing: three dots bounce under its eyes. */
+.is-typing .byte-aurora__eyes { transform: translateY(-16.7%); }
+.byte-aurora__dots byte-orb { animation: byte-dot 0.9s ease-in-out infinite; }
+.byte-aurora__dots :nth-child(2) { animation-delay: 0.15s; } .byte-aurora__dots :nth-child(3) { animation-delay: 0.3s; }
+@keyframes byte-dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-62%); } }
 
 /* Done: rings pulse out once and the eyes smile. */
-.byte-aurora.is-done .byte-aurora__rings circle { animation: byte-ring 1.4s ease-out 1 both; }
-.byte-aurora.is-done .byte-aurora__rings circle:nth-child(2) { animation-delay: 0.18s; }
-.byte-aurora.is-done .byte-aurora__rings circle:nth-child(3) { animation-delay: 0.36s; }
-.byte-aurora.is-done .byte-aurora__body { animation: byte-throb 0.9s ease-in-out 1; }
-.byte-aurora.is-done .byte-aurora__eyes { animation: byte-smile 1.4s ease-in-out 1; }
-@keyframes byte-ring { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(1.5); opacity: 0; } }
-@keyframes byte-throb { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.06); } }
-@keyframes byte-smile { 0%, 100% { transform: scaleY(1); } 25%, 70% { transform: scaleY(0.45); } }
+.is-done > .byte-aurora__body { animation: byte-throb 0.9s ease-in-out; }
+.is-done .byte-aurora__eyes { animation: byte-smile 1.4s ease-in-out; }
+@keyframes byte-ring { from { transform: scale(1); opacity: 0.75; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes byte-throb { 30% { transform: scale(1.06); } }
+@keyframes byte-smile { 25%, 70% { transform: scaleY(0.45); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .byte-aurora * { animation: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .byte-aurora * { animation: none !important; } }

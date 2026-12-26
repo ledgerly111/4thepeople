@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ByteAurora from '../components/byte/ByteAurora'
 import Icon from '../ui/Icon'
 import { reducedMotion, useIsPhone } from '../lib/hooks'
+import ByteWorking from './ByteWorking'
 import QuoteCard from './QuoteCard'
 import Rich from './Rich'
 import { LONGEST, useByte, whyOf } from './useByte'
@@ -34,6 +35,7 @@ const DOING = {
   search_features: () => 'Searching the features',
   queue: () => 'Waiting for my turn',
 }
+const ICON = { price_quote: 'calculator', product_details: 'store', search_features: 'magnifying-glass', queue: 'clock' }
 const DONE = {
   price_quote: (l) => `Added up the price of ${l ?? 'your choice'}`,
   product_details: (l) => `Read about ${l ?? 'the product'}`,
@@ -74,17 +76,13 @@ function useFlow(text, live) {
   return { shown: n < text.length || live ? shown.replace(/\[[^\]]*(\]\([^)]*)?$/, '') : shown, flowing: behind }
 }
 
-function Thinking({ m }) {
+// While Byte works: its orb, "Thinking" and one line for what it is doing right now, as in the app.
+function Working({ m }) {
   const s = useSeconds(m.live, m.began)
-  const looked = m.steps.filter((x) => DONE[x.kind])
   const last = m.steps.at(-1)
-  const words = DOING[last?.kind]?.(last.label) ?? (s > 15 ? 'This one takes a little longer' : s > 6 ? 'Still thinking' : 'Thinking')
-  return (
-    <div className="bt__think">
-      <ul>{looked.slice(0, -1).map((x, i) => <li key={i}><Icon name="check" size={10} />{DONE[x.kind](x.label)}</li>)}</ul>
-      <p><span key={words}>{words}</span>{s > 2 ? <small>{s}s</small> : null}</p>
-    </div>
-  )
+  const looking = DOING[last?.kind]
+  const line = looking?.(last.label) ?? (m.steps.some((x) => DONE[x.kind]) ? 'Putting your answer together' : s > 15 ? 'This one takes a little longer' : 'Reading your question')
+  return <ByteWorking scanning={Boolean(DONE[last?.kind])} icon={ICON[last?.kind]} line={line} seconds={s} className="bt__think" />
 }
 
 function ByteTurn({ m, last, busy, onAsk, onAgain, onLeave }) {
@@ -92,16 +90,16 @@ function ByteTurn({ m, last, busy, onAsk, onAgain, onLeave }) {
   const [more, setMore] = useState(false)
   const looked = m.steps.filter((x) => DONE[x.kind])
   const writing = m.live || flowing
-  const state = !last || m.failed ? 'static' : !writing ? 'done' : m.text ? 'typing' : looked.length ? 'scanning' : 'thinking'
   return (
     <article className={`bt ${writing ? 'is-live' : ''}`}>
-      <ByteAurora size={last && writing && !m.text ? 44 : 30} state={state} title="Byte" className="bt__orb" />
+      {m.live && !m.text ? <Working m={m} /> : (
+        <p className="bw"><ByteAurora size={40} state={!last || m.failed ? 'static' : writing ? 'typing' : 'done'} title="" /><strong>Byte</strong></p>
+      )}
       <div className="bt__in">
-        {m.live && !m.text ? <Thinking m={m} /> : null}
         {!m.live && !m.failed && looked.length ? (
-          <div className="bt__how">
-            <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>Thought for {Math.max(1, Math.round(m.took / 1000))}s, {looked.length} {looked.length === 1 ? 'look-up' : 'look-ups'}<Icon name="chevron-down" size={9} /></button>
-            {more ? <ul>{looked.map((x, i) => <li key={i}><Icon name="check" size={10} />{DONE[x.kind](x.label)}</li>)}</ul> : null}
+          <div className={`bt__how ${more ? 'is-open' : ''}`}>
+            <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>Thought for {Math.max(1, Math.round(m.took / 1000))}s · {looked.length} {looked.length === 1 ? 'look-up' : 'look-ups'}<Icon name="chevron-down" size={9} /></button>
+            {more ? <ol>{looked.map((x, i) => <li key={i}><i><Icon name={ICON[x.kind]} size={10} /></i>{DONE[x.kind](x.label)}<Icon name="check" size={10} className="is-ok" /></li>)}</ol> : null}
           </div>
         ) : null}
         {m.text ? <div className="bt__say"><Rich text={shown} onLink={onLeave} /></div> : null}
@@ -121,6 +119,18 @@ function ByteTurn({ m, last, busy, onAsk, onAgain, onLeave }) {
       </div>
     </article>
   )
+}
+
+// The line under Byte's name changes every few seconds while the chat waits for its first question.
+const HELLO = ['I know every 4TP product and price. Tell me what you run.', 'Ask me in English or Arabic.', 'Tell me your team size and I will add up the price.', 'Not sure about e-invoicing? Ask me.']
+function Greeting({ on }) {
+  const [at, setAt] = useState(0)
+  useEffect(() => {
+    if (!on || reducedMotion()) return undefined
+    const timer = setInterval(() => setAt((n) => (n + 1) % HELLO.length), 5200)
+    return () => clearInterval(timer)
+  }, [on])
+  return <p><span key={at} className="byte__hello">{HELLO[at]}</span></p>
 }
 
 // The chat: a card in the corner on a desktop, the whole screen on a phone.
@@ -245,7 +255,7 @@ export default function ByteChat({ open, side, onClose, first }) {
               <div className="byte__hi">
                 <ByteAurora size={phone ? 118 : 104} state={open ? 'idle' : 'static'} title="" />
                 <h3>Hi, I’m Byte</h3>
-                <p>I know every 4TP product and price. Tell me what you run.</p>
+                <Greeting on={open} />
                 <ul>{STARTERS.map((s, i) => <li key={s.text} style={{ '--i': i }}><button type="button" className={`is-${s.tone}`} dir="auto" onClick={() => send(s.text)}><i><Icon name={s.icon} size={16} /></i><span>{s.text}</span></button></li>)}</ul>
               </div>
             )}
@@ -253,8 +263,9 @@ export default function ByteChat({ open, side, onClose, first }) {
       </div>
       {away ? <button type="button" className="byte__down" aria-label="Go to the latest answer" onClick={() => toEnd(true)}><Icon name="arrow-down" size={14} /></button> : null}
 
-      <form className="byte__ask" onSubmit={submit}>
+      <form className={`byte__ask ${busy ? 'is-busy' : ''}`} onSubmit={submit}>
         <div>
+          <span className="byte__wave" aria-hidden="true" />
           <textarea ref={field} rows={1} dir="auto" value={draft} maxLength={LONGEST} enterKeyHint="send" aria-label="Your question" placeholder="Ask about 4TP" onChange={(e) => setDraft(e.target.value)} onKeyDown={onKeyDown} />
           {busy
             ? <button type="button" className="byte__go is-stop" aria-label="Stop the answer" onClick={halt}><i /></button>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PAGES } from '../data/packages'
+import ByteWorking from '../byte/ByteWorking'
+import ByteAurora from '../components/byte/ByteAurora'
 import Art from '../ui/Art'
 import Icon from '../ui/Icon'
 import Btn from '../ui/Btn'
@@ -24,7 +26,7 @@ export default function PhoneByte() {
     if (busy) return
     setLog((l) => [...l.filter((x) => x !== i), i])
     setBusy(true)
-    timer.current = setTimeout(() => setBusy(false), reducedMotion() ? 0 : 1100)
+    timer.current = setTimeout(() => setBusy(false), reducedMotion() ? 0 : 1900)
     requestAnimationFrame(() => end.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }))
   }
   return (
@@ -41,8 +43,9 @@ export default function PhoneByte() {
           return (
             <div key={i} className="pb__turn">
               <p className="pb__me">{t.ask}</p>
-              {wait ? <p className="pb__wait"><i /><i /><i /><span className="sr">BYTE is thinking</span></p> : (
-                <div className="pb__byte"><p><Words>{t.reply}</Words></p><dl>{t.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+              {wait ? <ByteWorking scanning icon="chart-column" line="Reading your figures" /> : (
+                <><p className="bw"><ByteAurora size={40} state={n === log.length - 1 ? 'done' : 'static'} title="" /><strong>BYTE</strong></p>
+                <div className="pb__byte"><p><Words>{t.reply}</Words></p><dl>{t.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></>
               )}
             </div>
           )

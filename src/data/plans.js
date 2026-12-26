@@ -21,7 +21,7 @@ export const EINVOICE = [
   { id: 'Ultra', art: 'einvoice-ultra', tone: 'violet', big: '1,500', unit: 'e-invoices a month, for every branch', for: 'Supermarkets, distributors and groups', points: ['No branch to choose, all are covered', 'Report by branch', 'Priority help'] },
 ]
 // Truly unlimited, with no fixed price. `not` lists the packages it is never sold with.
-export const EINVOICE_INVITE = { id: 'Unlimited', slug: 'einvoice-unlimited', art: 'enterprise', tone: 'mint', big: 'Unlimited', line: 'No limit, on any branch. We offer it to companies we choose and agree the price with each one.', not: ['van-sales'], except: 'Not available for Van Sales.' }
+export const EINVOICE_INVITE = { id: 'Unlimited', slug: 'einvoice-unlimited', art: 'einvoice-unlimited', tone: 'mint', big: 'Unlimited', line: 'No limit, on any branch. We offer it to companies we choose and agree the price with each one.', not: ['van-sales'], except: 'Not available for Van Sales.' }
 export const FAIR_USE = '* Fair use. Plus covers up to 500 e-invoices a month in total with its unlimited branch, and each unlimited branch you add brings 200 more.'
 
 export const COUNTS = ['A tax invoice you send to a company or government office', 'A credit note for one of those invoices', 'A supplier e-invoice you receive']

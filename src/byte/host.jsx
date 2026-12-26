@@ -13,7 +13,7 @@ export function ByteProvider({ children }) {
   const [first, setFirst] = useState(null)
   // On the calculator the price stands on the right, so Byte moves to the left.
   const left = useLocation().pathname === '/know-your-prices' ? 'is-left' : ''
-  const phone = useIsPhone() // its face stays still there, or every scroll would be slower
+  const phone = useIsPhone() // there its light turns and the rest stays still, to keep scrolling smooth
   const openByte = useCallback((question) => {
     if (typeof question === 'string') setFirst({ text: question, at: Date.now() })
     setOpen(true)
